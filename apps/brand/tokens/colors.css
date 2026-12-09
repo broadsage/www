@@ -1,0 +1,23 @@
+:root {
+  /* Core Broadsage Rose-Crimson Brand Palette */
+  --broadsage-crimson: #E11D48;
+  --broadsage-crimson-hover: #BE123C;
+  --broadsage-crimson-soft: #FB7185;
+  --broadsage-nocturne: #19122F;
+  --broadsage-nocturne-border: #2A204C;
+  --broadsage-charcoal: #151515;
+  --broadsage-charcoal-surface: #1C1C21;
+  --broadsage-white: #FFFFFF;
+  --broadsage-alabaster: #FAFAFA;
+
+  /* Supporting Neutral Surfaces & Structural Hairlines */
+  --broadsage-slate: #A1A1AA;
+  --broadsage-border-dark: #27272A;
+  --broadsage-border-light: #E4E4E7;
+
+  /* Semantic Status Mapping */
+  --broadsage-primary: var(--broadsage-crimson);
+  --broadsage-bg: var(--broadsage-charcoal);
+  --broadsage-bg-accent: var(--broadsage-nocturne);
+  --broadsage-text: var(--broadsage-white);
+}

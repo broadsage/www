@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="100%" height="100%" shape-rendering="geometricPrecision">
+  <!-- Broadsage Circular Avatar Badge (Obsidian Charcoal #151515 + Rose Crimson #E11D48) -->
+  <circle cx="80" cy="80" r="78" fill="#151515" stroke="#E11D48" stroke-width="4"/>
+  <g transform="translate(20, 20) scale(0.6)">
+    <g fill="#E11D48">
+      <path d="M84.55 24.02v35.76l61.95 35.76v35.76L53.58 77.66V41.9Z"/>
+      <path d="M84.55 176l61.95-35.75v-35.77l-12.3 7.1-49.65 28.67v-35.77L53.58 86.6v71.53Z"/>
+    </g>
+  </g>
+</svg>

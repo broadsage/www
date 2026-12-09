@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Broadsage Rose Crimson, Deep Nocturne & Obsidian Charcoal Brand Surface Tokens */
+  --color-broadsage-crimson: #E11D48;
+  --color-broadsage-nocturne: #19122F;
+  --color-broadsage-charcoal: #151515;
+  --color-broadsage-white: #FFFFFF;
+  --color-broadsage-alabaster: #FAFAFA;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Rich Midnight Slate Canvas with Dot-Grid Texture & Nocturne/Crimson Aurora */
+body {
+  background-color: #18181F;
+  background-image:
+    radial-gradient(ellipse 85% 50% at 50% -10%, rgba(225, 29, 72, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 8%, rgba(45, 32, 86, 0.65) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 15% 85%, rgba(25, 18, 47, 0.55) 0%, transparent 65%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, #1A1A22 0%, #14141A 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 100% 100%;
+  background-attachment: fixed;
+  color: #FFFFFF;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Elevated Glass Surfaces with Crisp Separation */
+.glass-panel {
+  background: rgba(34, 34, 43, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 20px 40px -15px rgba(0, 0, 0, 0.65);
+}
+
+.theme-card-gradient {
+  background-image: linear-gradient(155deg, rgba(40, 40, 52, 0.92), rgba(26, 26, 34, 0.96));
+}
+
+.theme-banner-gradient {
+  background-image: linear-gradient(135deg, rgba(38, 38, 48, 0.95), rgba(35, 25, 66, 0.6) 60%, rgba(26, 26, 34, 0.98));
+}
+
+/* Transparency Checkerboard Wells for Transparent SVG Showcase */
+.bg-checker-dark {
+  background-color: #151515;
+  background-image: conic-gradient(#1c1c20 90deg, #151515 90deg 180deg, #1c1c20 180deg 270deg, #151515 270deg);
+  background-size: 16px 16px;
+}
+
+.bg-checker-light {
+  background-color: #ffffff;
+  background-image: conic-gradient(#f2f2f5 90deg, #ffffff 90deg 180deg, #f2f2f5 180deg 270deg, #ffffff 270deg);
+  background-size: 16px 16px;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #151515;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E11D48;
+}
+
+/* ==========================================================================
+   Broadsage Dual Theme System:
+   Dark Ground: Obsidian Charcoal (#151515) + Neutral Cards (#18181B)
+   Light Ground: Pure White (#FFFFFF) / Crisp Alabaster (#FAFAFA)
+   Brand Accent: Rose Crimson (#E11D48) — Reserved for Marks & Primary Actions
+   ========================================================================== */
+
+html.dark, html:not(.light) {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.light body {
+  background-color: #FFF9FA;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -5%, rgba(225, 29, 72, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 38%, rgba(225, 29, 72, 0.05) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 45% at 12% 78%, rgba(225, 29, 72, 0.05) 0%, transparent 65%),
+    linear-gradient(to bottom, #FFF9FA 0%, #FAFAFA 55%, #FFF5F6 100%);
+  background-attachment: fixed;
+  color: #151515;
+}
+
+/* Crisp White Panels in Light Mode */
+html.light .glass-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #E4E4E7;
+  box-shadow: 0 8px 24px -8px rgba(21, 21, 21, 0.06), 0 2px 6px -2px rgba(21, 21, 21, 0.03);
+}
+
+html.light .theme-card-gradient {
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.99), rgba(250, 250, 250, 0.97));
+}
+
+html.light .theme-banner-gradient {
+  background-image: linear-gradient(to right, rgba(250, 250, 250, 0.98), rgba(255, 255, 255, 0.98));
+}
+
+/* Typography Inversion in Light Mode */
+html.light .text-white:not(.preserve-white, .preserve-white *, .preserve-dark, .preserve-dark *, pre *, code *) {
+  color: #151515;
+}
+
+html.light .text-zinc-100:not(.preserve-dark, .preserve-dark *),
+html.light .text-zinc-200:not(.preserve-dark, .preserve-dark *),
+html.light .text-zinc-300:not(.preserve-dark, .preserve-dark *) {
+  color: #151515;
+}
+
+html.light .text-zinc-400:not(.preserve-dark, .preserve-dark *) {
+  color: #52525B;
+}
+
+html.light .text-zinc-500:not(.preserve-dark, .preserve-dark *) {
+  color: #71717A;
+}
+
+html.light .border-zinc-800:not(.preserve-dark, .preserve-dark *),
+html.light .border-zinc-700:not(.preserve-dark, .preserve-dark *) {
+  border-color: #E4E4E7;
+}
+
+@keyframes rose-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.rose-border-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(225, 29, 72, 0.25) 25%,
+    #FB366E 50%,
+    rgba(225, 29, 72, 0.25) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: rose-shimmer 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rose-border-shimmer {
+    animation: none;
+    background-position: 50% 0;
+  }
+}
+
+/* Scrollbars in Light Mode */
+
+html.light ::-webkit-scrollbar-track {
+  background: #FAFAFA;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #E11D48;
+}

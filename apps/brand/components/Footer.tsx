@@ -1,0 +1,239 @@
+'use client';
+
+import React from 'react';
+import BroadsageEmblem from './BroadsageEmblem';
+import { Download, ArrowUp, Mail } from 'lucide-react';
+import {
+  BRAND_STATUS_LABEL,
+  BRAND_EDITION_YEAR,
+  BRAND_ARCHIVE_HREF,
+  BRAND_ARCHIVE_FILENAME,
+  BRAND_ARCHIVE_SIZE,
+} from '../config/brand';
+
+const socialLinks = [
+  {
+    name: 'Website',
+    href: 'https://broadsage.com',
+    title: 'Broadsage Official Website (broadsage.com)',
+    type: 'globe',
+  },
+  {
+    name: 'GitHub',
+    href: 'https://github.com/broadsage',
+    title: 'Broadsage on GitHub',
+    type: 'svg',
+    viewBox: '0 0 24 24',
+    path: 'M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z',
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://linkedin.com/company/broadsage',
+    title: 'Broadsage on LinkedIn',
+    type: 'svg',
+    viewBox: '0 0 24 24',
+    path: 'M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z',
+  },
+  {
+    name: 'Instagram',
+    href: 'https://instagram.com/broadsage',
+    title: 'Broadsage on Instagram',
+    type: 'svg',
+    viewBox: '0 0 24 24',
+    path: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z',
+  },
+  {
+    name: 'Threads',
+    href: 'https://threads.net/@broadsage',
+    title: 'Broadsage on Threads',
+    type: 'svg',
+    viewBox: '0 0 192 192',
+    path: 'M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.745C97.4484 44.7443 97.3355 44.7443 97.222 44.7443C82.2364 44.7443 69.7731 51.1409 62.102 62.7807L75.881 72.2328C81.6116 63.5383 90.6052 61.6848 97.2286 61.6848C97.3051 61.6848 97.3819 61.6848 97.4576 61.6855C105.707 61.7381 111.932 64.1366 115.961 68.814C118.893 72.2193 120.854 76.925 121.825 82.8638C114.511 81.6207 106.601 81.2385 98.145 81.7233C74.3247 83.0954 59.0111 96.9879 60.0396 116.292C60.5615 126.084 65.4397 134.508 73.775 140.011C80.8224 144.663 89.899 146.938 99.3323 146.423C111.79 145.74 121.563 140.987 128.381 132.296C133.559 125.696 136.834 117.143 138.28 106.366C144.217 109.949 148.617 114.664 151.047 120.332C155.179 129.967 155.42 145.8 142.501 158.708C131.182 170.016 117.576 174.908 97.0135 175.059C74.2042 174.89 56.9538 167.575 45.7381 153.317C35.2355 139.966 29.8077 120.682 29.6052 96C29.8077 71.3178 35.2355 52.0336 45.7381 38.6827C56.9538 24.4249 74.2039 17.11 97.0132 16.9405C119.988 17.1113 137.539 24.4614 149.184 38.788C154.894 45.8136 159.199 54.6488 162.037 64.9503L178.184 60.6422C174.744 47.9622 169.331 37.0357 161.965 27.974C147.036 9.60668 125.202 0.195148 97.0695 0H96.9569C68.8816 0.19447 47.2921 9.6418 32.7883 28.0793C19.8819 44.4864 13.2244 67.3157 13.0007 95.9325L13 96L13.0007 96.0675C13.2244 124.684 19.8819 147.514 32.7883 163.921C47.2921 182.358 68.8816 191.806 96.9569 192H97.0695C122.03 191.827 139.624 185.292 154.118 170.811C173.081 151.866 172.51 128.119 166.26 113.541C161.776 103.087 153.227 94.5962 141.537 88.9883ZM98.4405 129.507C88.0005 130.095 77.1544 125.409 76.6196 115.372C76.2232 107.93 81.9158 99.626 99.0812 98.6368C101.047 98.5234 102.976 98.468 104.871 98.4552C110.871 106.164 113.916 115.308 113.684 124.632C113.435 126.969 111.458 128.788 109.108 128.917C105.694 129.103 102.072 129.314 98.4405 129.507Z',
+  },
+  {
+    name: 'Facebook',
+    href: 'https://facebook.com/broadsage',
+    title: 'Broadsage on Facebook',
+    type: 'svg',
+    viewBox: '0 0 24 24',
+    path: 'M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z',
+  },
+];
+
+const brandSystemLinks = [
+  { href: '#emblems', label: 'Official Marks' },
+  { href: '#colors', label: 'Color Tokens' },
+  { href: '#clearspace', label: 'Clearspace & Sizing' },
+  { href: '#typography', label: 'Typography System' },
+];
+
+const governanceLinks = [
+  { href: '#governance', label: "Do's & Don'ts" },
+  { href: '#voice', label: 'Voice & Tone' },
+  { href: '#about', label: 'Press & Mission' },
+];
+
+export default function Footer() {
+  return (
+<footer className="mt-12 sm:mt-14 border-t border-zinc-800 bg-[#151515] pt-8 sm:pt-10 pb-6 px-4 sm:px-6 lg:px-8 text-xs text-zinc-400 transition-colors preserve-dark">
+  <div className="max-w-7xl mx-auto space-y-6">
+
+    {/* Main 3-Zone Enterprise Grid */}
+    <div className="grid grid-cols-2 md:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      {/* Left Column: Brand Summary & Social Touchpoints */}
+      <div className="col-span-2 md:col-span-6 space-y-3.5">
+        <a
+          href="#"
+          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); e.currentTarget.blur(); }}
+          className="inline-flex items-center group outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]/50 rounded-xl transition-all"
+          aria-label="Broadsage Brand Portal - Return to Top"
+        >
+          <BroadsageEmblem variant="horizontal" cropped size={132} className="w-[132px] h-[29px] group-hover:scale-[1.02] transition-transform" />
+        </a>
+
+        <div className="space-y-1 max-w-lg">
+          <p className="text-xs text-zinc-400 leading-relaxed">
+            Broadsage is an enterprise open-source software company delivering a consistent, sovereign foundation for production applications, managed cloud platforms, and agentic engineering tools. Built on open-source transparency and hardened for enterprise scale, Broadsage offers cloud-native infrastructure, developer platforms, observability, and AI engineering solutions backed by commercial support.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+          <Mail className="w-3.5 h-3.5 text-[#E11D48] flex-shrink-0" />
+          <a href="mailto:brand@broadsage.com" className="font-mono text-zinc-200 hover:text-rose-400 hover:underline">
+            brand@broadsage.com
+          </a>
+        </div>
+
+        {/* Social Touchpoints */}
+        <div className="flex items-center gap-2 flex-wrap pt-1">
+          {socialLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={link.title}
+              title={link.title}
+              className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-[#E11D48]/60 flex items-center justify-center text-zinc-400 hover:text-rose-400 hover:bg-[#E11D48]/10 transition-all hover:scale-105 shadow-2xs outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]/40"
+            >
+              {link.type === 'globe' ? (
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              ) : (
+                <svg className="w-3.5 h-3.5" viewBox={link.viewBox} fill="currentColor" aria-hidden="true">
+                  <path d={link.path} />
+                </svg>
+              )}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* Middle Column: Brand System Links */}
+      <div className="col-span-1 md:col-span-3 space-y-2.5">
+        <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-bold">
+          Brand System
+        </p>
+        <ul className="space-y-2 text-xs">
+          {brandSystemLinks.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} className="text-zinc-300 hover:text-white transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Right Column: Governance & Downloads */}
+      <div className="col-span-1 md:col-span-3 space-y-2.5">
+        <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-bold">
+          Governance &amp; Assets
+        </p>
+        <ul className="space-y-2 text-xs">
+          {governanceLinks.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} className="text-zinc-300 hover:text-white transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li className="pt-1">
+            <a
+              href={BRAND_ARCHIVE_HREF}
+              download={BRAND_ARCHIVE_FILENAME}
+              className="inline-flex items-center gap-1.5 text-rose-400 hover:text-rose-300 font-semibold transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Brand Kit ({BRAND_ARCHIVE_SIZE})</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    {/* Bottom Legal, Tech Stack & Utility Bar */}
+    <div className="pt-4 border-t border-zinc-800 flex flex-col lg:flex-row items-center justify-between gap-3 text-xs">
+      <p className="text-[11px] text-zinc-400 text-center lg:text-left max-w-2xl leading-relaxed">
+        Copyright &copy; {BRAND_EDITION_YEAR} Broadsage. All rights reserved. Broadsage OSS projects are licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer" className="font-medium text-zinc-200 hover:text-rose-400 underline underline-offset-2 transition-colors">Apache 2.0</a>, while the Broadsage name and Rose Crimson “b” mark are protected trademarks—commercial distributions and hosted services require a license (<a href="#governance" className="font-medium text-zinc-200 hover:text-rose-400 underline underline-offset-2 transition-colors">Trademark &amp; Forking Policy</a>).
+      </p>
+
+      <div className="flex items-center flex-wrap justify-center gap-2.5">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-[10px] font-mono font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#E11D48]"></span>
+          <span>{BRAND_STATUS_LABEL}</span>
+        </div>
+
+        <a
+          href="https://astro.build"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Astro — Next-Gen Island Architecture Web Framework"
+          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 text-zinc-400 hover:text-orange-400 hover:bg-orange-500/10 transition-all text-[11px] font-semibold group"
+        >
+          <svg className="w-3.5 h-3.5 transition-transform group-hover:scale-110" viewBox="0 0 85 107" fill="none" aria-hidden="true">
+            <path fill="currentColor" d="M27.6 91.1c-4.8-4.4-6.3-13.7-4.2-20.4 3.5 4.2 8.3 5.6 13.3 6.3 7.7 1.2 15.3.8 22.5-2.8l2.5-1.4c.7 2 .9 3.9.6 5.9-.6 4.9-3 8.7-6.9 11.5-1.5 1.2-3.2 2.2-4.8 3.3-4.9 3.3-6.2 7.2-4.4 12.9l.2.6a13 13 0 0 1-5.7-5 13.8 13.8 0 0 1-2.2-7.4c0-1.3 0-2.7-.2-4-.5-3.1-2-4.6-4.8-4.7a5.5 5.5 0 0 0-5.7 4.6l-.2.6Z" />
+            <path fill="currentColor" d="M0 69.6s14.3-7 28.7-7l10.8-33.5c.4-1.6 1.6-2.7 3-2.7 1.2 0 2.4 1.1 2.8 2.7l10.9 33.5c17 0 28.6 7 28.6 7L60.5 3.2c-.7-2-2-3.2-3.5-3.2H27.8c-1.6 0-2.7 1.3-3.4 3.2L0 69.6Z" />
+          </svg>
+          <span>Astro</span>
+        </a>
+
+        <a
+          href="https://react.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="React — The Library for Web and Native User Interfaces"
+          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 hover:border-sky-400/50 text-zinc-400 hover:text-sky-400 hover:bg-sky-400/10 transition-all text-[11px] font-semibold group"
+        >
+          <svg className="w-3.5 h-3.5 transition-transform group-hover:scale-110" viewBox="-11.5 -10.23174 23 20.46348" fill="none" aria-hidden="true">
+            <circle cx="0" cy="0" r="2.05" fill="currentColor" />
+            <g stroke="currentColor" strokeWidth="1" fill="none">
+              <ellipse rx="11" ry="4.2" />
+              <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+              <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+            </g>
+          </svg>
+          <span>React</span>
+        </a>
+
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 hover:border-zinc-600 text-zinc-300 hover:text-white text-[11px] font-semibold transition-all"
+          aria-label="Scroll smoothly back to top"
+        >
+          <ArrowUp className="w-3 h-3" />
+          <span>Top</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</footer>
+  );
+}

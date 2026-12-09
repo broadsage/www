@@ -1,0 +1,52 @@
+{
+  "brand": {
+    "crimson": {
+      "value": "#E11D48",
+      "description": "Rose Crimson — Primary brand emblem, hero accents, and primary interactive actions"
+    },
+    "crimson-hover": {
+      "value": "#BE123C",
+      "description": "Pressed/hover state for Rose Crimson controls and high-contrast light-mode links"
+    },
+    "crimson-soft": {
+      "value": "#FB7185",
+      "description": "Soft Rose — High-contrast readable brand highlight on Deep Nocturne and Obsidian Charcoal surfaces"
+    },
+    "nocturne": {
+      "value": "#19122F",
+      "description": "Deep Nocturne — Primary dark emblem tile, hero canvas, and elevated architectural containers"
+    },
+    "nocturne-border": {
+      "value": "#2A204C",
+      "description": "Subtle architectural border for Deep Nocturne surfaces"
+    },
+    "charcoal": {
+      "value": "#151515",
+      "description": "Obsidian Charcoal — Primary dark-mode ground and crisp light-mode wordmark"
+    },
+    "charcoal-surface": {
+      "value": "#1C1C21",
+      "description": "Elevated Obsidian Charcoal card and panel surface"
+    },
+    "white": {
+      "value": "#FFFFFF",
+      "description": "Pure White — Dark-mode wordmark, headings, and clean light-mode canvas"
+    },
+    "alabaster": {
+      "value": "#FAFAFA",
+      "description": "Soft Alabaster — Primary light-mode viewport background and documentation ground"
+    },
+    "slate": {
+      "value": "#A1A1AA",
+      "description": "Neutral Muted — Secondary copy on dark grounds"
+    },
+    "border-dark": {
+      "value": "#27272A",
+      "description": "Structural divider and hairline border on dark surfaces"
+    },
+    "border-light": {
+      "value": "#E4E4E7",
+      "description": "Structural divider and hairline border on light surfaces"
+    }
+  }
+}
