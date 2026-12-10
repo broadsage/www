@@ -1,6 +1,7 @@
 {
   "name": "design-system",
   "compatibility_date": "2026-12-01",
+  "workers_dev": false,
   "assets": {
     "directory": "./storybook-static",
     "not_found_handling": "single-page-application"
