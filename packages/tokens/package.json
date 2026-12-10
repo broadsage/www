@@ -1,0 +1,11 @@
+{
+  "name": "@broadsage/tokens",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    "./colors.css": "./colors.css",
+    "./theme.css": "./theme.css",
+    "./colors.json": "./colors.json",
+    "./tailwind.config.js": "./tailwind.config.js"
+  }
+}

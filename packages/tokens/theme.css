@@ -1,0 +1,11 @@
+@theme {
+  /* Broadsage Rose Crimson, Deep Nocturne & Obsidian Charcoal Brand Surface Tokens */
+  --color-broadsage-crimson: #E11D48;
+  --color-broadsage-crimson-hover: #BE123C;
+  --color-broadsage-crimson-soft: #FB7185;
+  --color-broadsage-nocturne: #19122F;
+  --color-broadsage-charcoal: #151515;
+  --color-broadsage-white: #FFFFFF;
+  --color-broadsage-alabaster: #FAFAFA;
+  --color-broadsage-slate: #A1A1AA;
+}

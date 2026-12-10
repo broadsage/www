@@ -1,0 +1,35 @@
+{
+  "name": "@broadsage/design-system",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build -o storybook-static",
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@broadsage/tokens": "workspace:*",
+    "@broadsage/ui": "workspace:*",
+    "lucide-react": "^1.0.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@storybook/addon-a11y": "8.6.19",
+    "@storybook/addon-essentials": "8.6.19",
+    "@storybook/react": "8.6.19",
+    "@storybook/react-vite": "8.6.19",
+    "@tailwindcss/postcss": "^4.2.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "eslint": "10.9.1",
+    "storybook": "8.6.19",
+    "tailwindcss": "^4.2.2",
+    "typescript": "7.0.2",
+    "vite": "^5.4.15"
+  }
+}

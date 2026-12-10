@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "@broadsage/tokens/theme.css";
+@import "@broadsage/tokens/colors.css";
+@source "../../../packages/ui/src";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Comfortable enterprise reading size for Storybook MDX docs */
+.sbdocs.sbdocs-wrapper p,
+.sbdocs.sbdocs-wrapper li,
+.sbdocs.sbdocs-wrapper td,
+.sbdocs.sbdocs-wrapper th {
+  font-size: 16px;
+  line-height: 1.7;
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
-import '../styles/global.css';
+import './globals.css';
 
 const inter = Inter({
   subsets: ['latin'],

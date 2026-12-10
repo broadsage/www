@@ -1,15 +1,15 @@
-import Header from '../components/Header';
-import Hero from '../components/Hero';
-import SectionHeader from '../components/SectionHeader';
-import AssetStudio from '../components/AssetStudio';
-import ClearspaceGuide from '../components/ClearspaceGuide';
-import ColorPaletteMatrix from '../components/ColorPaletteMatrix';
-import TypographySpecimens from '../components/TypographySpecimens';
-import GovernanceRules from '../components/GovernanceRules';
-import VoiceToneGuide from '../components/VoiceToneGuide';
-import Narrative from '../components/Narrative';
-import PressBoilerplate from '../components/PressBoilerplate';
-import Footer from '../components/Footer';
+import Header from '@/components/layout/Header';
+import Hero from '@/components/sections/Hero';
+import SectionHeader from '@broadsage/ui/section-header';
+import AssetStudio from '@/components/sections/AssetStudio';
+import ClearspaceGuide from '@/components/sections/ClearspaceGuide';
+import ColorPaletteMatrix from '@/components/sections/ColorPaletteMatrix';
+import TypographySpecimens from '@/components/sections/TypographySpecimens';
+import GovernanceRules from '@/components/sections/GovernanceRules';
+import VoiceToneGuide from '@/components/sections/VoiceToneGuide';
+import Narrative from '@/components/sections/Narrative';
+import PressBoilerplate from '@/components/sections/PressBoilerplate';
+import Footer from '@/components/layout/Footer';
 
 export default function BrandHomePage() {
   return (
