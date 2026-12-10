@@ -23,14 +23,6 @@ const masterColors: ColorDefinition[] = [
     textLight: true,
   },
   {
-    name: 'Deep Nocturne',
-    role: 'Campaign & Accent Canvas',
-    hex: '#19122F',
-    wcagBadge: '16.45:1 AAA',
-    usage: 'Optional deep indigo ground for editorial slides, banners, and dark campaign backdrops.',
-    textLight: true,
-  },
-  {
     name: 'Obsidian Charcoal',
     role: 'Primary Dark Ground',
     hex: '#151515',
@@ -65,7 +57,6 @@ export const ColorPaletteMatrix: React.FC = () => {
   const snippets = useMemo(() => {
     const tailwindV4 = `@theme {
   --color-broadsage-crimson: #E11D48;
-  --color-broadsage-nocturne: #19122F;
   --color-broadsage-charcoal: #151515;
   --color-broadsage-white: #FFFFFF;
 }`;
@@ -77,7 +68,6 @@ module.exports = {
       colors: {
         broadsage: {
           crimson: '#E11D48',
-          nocturne: '#19122F',
           charcoal: '#151515',
           white: '#FFFFFF',
         },
@@ -88,7 +78,6 @@ module.exports = {
 
     const cssVars = `:root {
   --broadsage-crimson: #E11D48;
-  --broadsage-nocturne: #19122F;
   --broadsage-charcoal: #151515;
   --broadsage-white: #FFFFFF;
 }`;
@@ -97,7 +86,6 @@ module.exports = {
       {
         broadsage: {
           crimson: { value: '#E11D48', type: 'color' },
-          nocturne: { value: '#19122F', type: 'color' },
           charcoal: { value: '#151515', type: 'color' },
           white: { value: '#FFFFFF', type: 'color' },
         },

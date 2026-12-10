@@ -34,10 +34,11 @@ const preview: Preview = {
       storySort: {
         order: [
           'Docs Overview',
-          ['Intro', 'Design Principles', 'Voice and Tone', 'Accessibility'],
+          ['Introduction', 'Design Principles', 'Voice and Tone', 'Accessibility'],
           'Foundations',
-          ['TextLink', 'Text', 'Theme', 'Icons', 'Typography'],
-          'Brand',
+          ['TextLink', 'Text', 'Theme', 'Typography'],
+          'Iconography',
+          ['Icon', 'Avatar', 'BroadsageEmblem'],
           'Primitives',
           'Forms',
           'Data Display',

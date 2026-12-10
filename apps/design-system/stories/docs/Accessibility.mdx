@@ -4,17 +4,22 @@ import { Meta } from '@storybook/blocks';
 
 # Accessibility
 
-Every component in `@broadsage/ui` is designed to meet **WCAG 2.1 AA** standards out of the box.
+Every component in `@broadsage/ui` is built to meet **WCAG 2.1 Level AA** standards out of the box. Accessibility is a shared responsibility between our design system and every product team.
+
+---
 
 ## Built-In Standards
 
-- **Keyboard Navigation**: All interactive controls (`Button`, `Tabs`, `Switch`, `Checkbox`, `RadioGroup`, `Dialog`, `Accordion`, `Command`) support `Tab`, `Enter`, `Space`, and `Escape` where appropriate.
-- **Focus Visibility**: Every interactive element uses a high-contrast Rose-Crimson focus ring (`focus-visible:ring-2 focus-visible:ring-[#E11D48]`).
-- **Semantic ARIA**: Components use native HTML elements (`<button>`, `<nav>`, `<table>`, `<label>`) and proper `role`, `aria-checked`, `aria-selected`, `aria-expanded`, and `aria-modal` attributes.
-- **Color Contrast**: Text and interactive states are tested against both **Alabaster (`#FAFAFA`)** light surfaces and **Charcoal (`#151515`)** dark surfaces.
+- **Keyboard Navigation**: Interactive controls (`Button`, `Tabs`, `Switch`, `Checkbox`, `RadioGroup`, `Dialog`, `Accordion`, `Command`) support `Tab`, `Enter`, `Space`, and `Escape` where appropriate.
+- **Focus Visibility**: Every interactive element displays a high-contrast Rose-Crimson focus ring (`focus-visible:ring-2 focus-visible:ring-[#E11D48]`).
+- **Semantic HTML & ARIA**: Components use native elements (`<button>`, `<nav>`, `<table>`, `<label>`) paired with `role`, `aria-checked`, `aria-selected`, `aria-expanded`, and `aria-modal`.
+- **Color Contrast**: Text and interactive states are verified against both **Alabaster (`#FAFAFA`)** light surfaces and **Charcoal (`#151515`)** dark surfaces (`#E11D48` on `#FFFFFF` = **4.68:1 AA**).
+
+---
 
 ## Developer Checklist
 
-1. Always pair `Input`, `Textarea`, `Select`, `Switch`, and `Checkbox` with a `<Label>` or `aria-label`.
-2. Provide descriptive `alt` text on images and `aria-label` on icon-only buttons.
-3. Avoid conveying status by color alone—pair color with icons or text labels (as in `Alert` and `Toast`).
+1. **Label every form control**: Pair `Input`, `Textarea`, `Select`, `Switch`, and `Checkbox` with `<Field label="..." htmlFor="..." />` or `aria-label`.
+2. **Icon-only buttons**: Always provide an `aria-label` (e.g., `aria-label="Copy code"`).
+3. **Never rely on color alone**: Pair status colors (`#10B981`, `#F59E0B`, `#e0226e`) with icons and clear text labels (as in `<Alert />` and `<Toast />`).
+4. **Verify in Storybook**: Open the **Accessibility** panel (`@storybook/addon-a11y`) at the bottom of any story to confirm zero violations before shipping.

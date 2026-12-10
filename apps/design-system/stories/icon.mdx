@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/blocks';
+import { CodeBlock } from '@broadsage/ui/code-block';
+import * as IconStories from './icon.stories';
+
+<Meta of={IconStories} />
+
+# Icon
+
+Broadsage uses **`lucide-react`** as the standard icon library across all apps and `@broadsage/ui` components—providing crisp, consistent `24×24` vector icons with uniform `2px` stroke weight.
+
+---
+
+## Usage
+
+Import only the icons you need from `lucide-react` so your Next.js bundle stays tree-shaken:
+
+<CodeBlock
+  title="Example.tsx"
+  language="tsx"
+  code={`import { Search, Check, AlertCircle } from 'lucide-react';
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-2">
+      <Search className="h-4 w-4 text-[#E11D48]" />
+      <span>Search Broadsage</span>
+    </div>
+  );
+}`}
+/>
+
+---
+
+## Sizes
+
+Use standard Tailwind sizing classes to keep icons aligned with surrounding UI:
+
+- **`h-3.5 w-3.5` (`14px`)** — Compact badges, breadcrumbs, and small buttons.
+- **`h-4 w-4` (`16px`)** — Default size for buttons, inputs, alerts, and navigation items.
+- **`h-5 w-5` (`20px`)** — Section headers and toolbar actions.
+- **`h-6 w-6` (`24px`)** — Empty states and feature callouts.
+
+---
+
+## Accessibility
+
+- **Decorative icons** (paired with visible text): Add `aria-hidden="true"` if the icon repeats the label.
+- **Icon-only buttons**: Always provide an `aria-label` on the parent `<button>` (e.g. `aria-label="Copy code"`).

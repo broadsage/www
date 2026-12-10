@@ -87,8 +87,8 @@ export default function GovernanceRules() {
         <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/35 text-[10px] font-bold uppercase tracking-wider">
           <Check className="w-3 h-3" /> DO
         </span>
-        <span className="px-3 py-1.5 rounded-lg bg-[#19122F] border border-zinc-700 text-xs text-white font-semibold">
-          Nocturne (#19122F)
+        <span className="px-3 py-1.5 rounded-lg bg-[#151515] border border-zinc-700 text-xs text-white font-semibold">
+          Charcoal (#151515)
         </span>
         <span className="px-3 py-1.5 rounded-lg bg-[#18181B] border border-zinc-700 text-xs text-zinc-200 font-semibold">
           Charcoal (#151515)
@@ -100,7 +100,7 @@ export default function GovernanceRules() {
       <div className="p-3.5 sm:p-4 space-y-1 dark:bg-[#18181B] bg-white border-t dark:border-zinc-800 border-zinc-200">
         <h4 className="text-sm font-bold dark:text-white text-[#151515]">Ensure High Background Contrast</h4>
         <p className="text-xs dark:text-zinc-400 text-zinc-600 leading-relaxed">
-          Place Rose Crimson (#E11D48) marks only on Deep Nocturne (#19122F), Obsidian Charcoal (#151515), or Pure White (#FFFFFF) for WCAG compliance.
+          Place Rose Crimson (#E11D48) marks only on Obsidian Charcoal (#151515), Alabaster (#FAFAFA), or Pure White (#FFFFFF) for WCAG compliance.
         </p>
       </div>
     </div>

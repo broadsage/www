@@ -4,18 +4,33 @@ import { Meta } from '@storybook/blocks';
 
 # Voice and Tone
 
-Broadsage communicates with **clarity, confidence, and technical precision**—*Broad Vision, Sage Guidance, Open to Everyone*.
+Broadsage's voice is **clear, confident, and human**—reflecting our ethos: *Broad Vision, Sage Guidance, Open to Everyone*. Our voice stays consistent everywhere; our tone adapts to the user's context.
 
-## Core Voice Attributes
+---
 
-| Attribute | What it means | Example |
-| :--- | :--- | :--- |
-| **Direct** | Lead with the action or outcome. Avoid filler. | *"Save changes"* instead of *"Click here to save your changes"* |
-| **Clear** | Use plain, human language over internal jargon. | *"Your session expired. Sign in again."* |
-| **Helpful** | When something fails, explain what happened and how to fix it. | *"Token missing. Add `@broadsage/tokens` to `globals.css`."* |
+## Voice Attributes
 
-## UI Copy Guidelines
+- **Direct** — Lead with the action or outcome.
+  - **Do**: *"Save changes"* · **Don't**: *"Click here to save your changes"*
+- **Clear** — Use plain language over internal jargon.
+  - **Do**: *"Your session expired. Sign in again."* · **Don't**: *"Error 401: Auth token invalidated."*
+- **Helpful** — Explain what happened and how to recover.
+  - **Do**: *"Missing `@broadsage/tokens` in `globals.css`."* · **Don't**: *"Invalid configuration."*
+- **Confident** — Be concise and matter-of-fact.
+  - **Do**: *"Project created."* · **Don't**: *"Hooray! Your project was created!"*
 
-- **Buttons**: Use concise verb + noun labels (`Create Project`, `Export SVG`, `Copy Token`).
-- **Empty States**: Explain the value of the feature and provide a single clear next action.
-- **Errors**: Never blame the user; state the cause and the recovery step.
+---
+
+## Adapting Tone by Context
+
+- **Onboarding & Success**: Warm, encouraging, and concise (*"Workspace ready. Invite your team to get started."*).
+- **Empty States**: Explain the value and give one clear next action via `<EmptyState />`.
+- **Errors & Destructive Actions**: Calm, specific, and blame-free. State what happened and how to fix it via `<Field error="..." />` or `<Alert variant="error" />`.
+
+---
+
+## UI Copy Rules
+
+- **Buttons**: Always use **Verb + Noun** (`Create Project`, `Export SVG`, `Copy Token`).
+- **Capitalization**: Use **sentence case** for headings, labels, and buttons (*"Account settings"*, not *"Account Settings"*).
+- **Punctuation**: Omit trailing periods on button labels, headings, and short form labels. Use periods on full-sentence helper text and error messages.

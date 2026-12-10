@@ -9,7 +9,7 @@ export default function Hero() {
   {/* Top Crimson Specular Accent Line */}
   <div className="absolute top-0 inset-x-0 h-[2px] rose-border-shimmer opacity-90 pointer-events-none" />
   {/* Ambient Depth Glow */}
-  <div className="absolute -top-36 -right-24 w-96 h-96 bg-[#19122F]/80 dark:opacity-100 opacity-0 rounded-full blur-3xl pointer-events-none" />
+  <div className="absolute -top-36 -right-24 w-96 h-96 bg-[#151515]/80 dark:opacity-100 opacity-0 rounded-full blur-3xl pointer-events-none" />
   <div className="absolute -bottom-32 -left-24 w-80 h-80 bg-[#E11D48]/12 rounded-full blur-3xl pointer-events-none" />
 
   <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">

@@ -12,7 +12,7 @@ const buttonVariants = cva(
         primary:
           'bg-[#E11D48] text-white shadow-sm shadow-[#E11D48]/25 hover:bg-[#BE123C] active:scale-[0.98]',
         secondary:
-          'bg-[#19122F] text-white border border-[#2A204C] hover:bg-[#241A42] hover:border-[#E11D48]/40',
+          'bg-[#F4F4F5] text-[#151515] border border-black/10 hover:bg-[#E4E4E7] dark:bg-[#27272A] dark:text-white dark:border-white/10 dark:hover:bg-[#3F3F46]',
         outline:
           'border border-black/15 dark:border-white/15 bg-transparent hover:bg-black/5 dark:hover:bg-white/5',
         ghost:

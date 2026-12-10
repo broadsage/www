@@ -35,3 +35,24 @@ const broadsageTheme = create({
 addons.setConfig({
   theme: broadsageTheme,
 });
+
+if (typeof document !== 'undefined') {
+  const style = document.createElement('style');
+  style.textContent = `
+    #storybook-explorer-tree a:hover,
+    #storybook-explorer-tree button:hover,
+    #storybook-explorer-tree [data-nodetype]:hover {
+      background: rgba(59, 130, 246, 0.12) !important;
+    }
+    #storybook-explorer-tree [data-nodetype="component"][aria-expanded="true"],
+    #storybook-explorer-tree [data-nodetype="component"][aria-expanded="true"]:hover {
+      background: rgba(225, 29, 72, 0.12) !important;
+    }
+    #storybook-explorer-tree [data-selected="true"],
+    #storybook-explorer-tree [data-selected="true"]:hover {
+      background: #E11D48 !important;
+      color: #FFFFFF !important;
+    }
+  `;
+  document.head.appendChild(style);
+}

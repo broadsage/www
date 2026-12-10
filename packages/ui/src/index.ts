@@ -15,6 +15,7 @@ export { Resizable, type ResizableProps } from './resizable';
 export { Text, type TextProps } from './text';
 export { TextLink, type TextLinkProps } from './text-link';
 export { Code } from './code';
+export { CodeBlock, type CodeBlockProps } from './code-block';
 
 // Primitives & Forms
 export { Button, buttonVariants, type ButtonProps } from './button';

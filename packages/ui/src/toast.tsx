@@ -22,7 +22,7 @@ export function Toast({
     <div
       role="status"
       className={cn(
-        'flex items-start gap-3 rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#1C1C21] p-4 shadow-lg max-w-sm',
+        'flex items-start gap-3 rounded-xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#1C1C21] text-[#151515] dark:text-white p-4 shadow-lg max-w-sm',
         variant === 'error' && 'border-[#E11D48]/40',
         className,
       )}

@@ -60,8 +60,8 @@ export default function Narrative() {
         </p>
       </div>
 
-      <div className="p-3.5 sm:p-4 rounded-xl dark:bg-[#151515] bg-white border dark:border-zinc-800 border-zinc-200 border-l-4 dark:border-l-zinc-500 border-l-[#19122F] shadow-sm space-y-1">
-        <span className="text-xs font-mono font-bold dark:text-zinc-300 text-[#19122F] uppercase tracking-wider block">
+      <div className="p-3.5 sm:p-4 rounded-xl dark:bg-[#151515] bg-white border dark:border-zinc-800 border-zinc-200 border-l-4 dark:border-l-zinc-500 border-l-[#151515] shadow-sm space-y-1">
+        <span className="text-xs font-mono font-bold dark:text-zinc-300 text-[#151515] uppercase tracking-wider block">
           Vision
         </span>
         <p className="text-xs sm:text-sm dark:text-zinc-300 text-zinc-700 leading-relaxed">

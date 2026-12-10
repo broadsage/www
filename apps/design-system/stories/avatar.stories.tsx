@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Avatar } from '@broadsage/ui/avatar';
 
 const meta: Meta<typeof Avatar> = {
-  title: 'Data Display/Avatar',
+  title: 'Iconography/Avatar',
   component: Avatar,
   tags: ['autodocs'],
 };

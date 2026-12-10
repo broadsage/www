@@ -1,10 +1,7 @@
 :root {
-  /* Core Broadsage Rose-Crimson Brand Palette */
+  /* Core Broadsage Brand Palette (#E11D48 & #151515) */
   --broadsage-crimson: #E11D48;
   --broadsage-crimson-hover: #BE123C;
-  --broadsage-crimson-soft: #FB7185;
-  --broadsage-nocturne: #19122F;
-  --broadsage-nocturne-border: #2A204C;
   --broadsage-charcoal: #151515;
   --broadsage-charcoal-surface: #1C1C21;
   --broadsage-white: #FFFFFF;
@@ -15,8 +12,27 @@
   --broadsage-border-dark: #27272A;
   --broadsage-border-light: #E4E4E7;
 
+  /* Enterprise Neutral Gray Scale (50–950) */
+  --broadsage-gray-50: #FAFAFA;
+  --broadsage-gray-100: #F4F4F5;
+  --broadsage-gray-200: #E4E4E7;
+  --broadsage-gray-300: #D4D4D8;
+  --broadsage-gray-400: #A1A1AA;
+  --broadsage-gray-500: #71717A;
+  --broadsage-gray-600: #52525B;
+  --broadsage-gray-700: #3F3F46;
+  --broadsage-gray-800: #27272A;
+  --broadsage-gray-900: #18181B;
+  --broadsage-gray-950: #09090B;
+
+  /* Enterprise Interactive & Overlay Tokens */
+  --broadsage-disabled-bg: #27272A;
+  --broadsage-disabled-text: #71717A;
+  --broadsage-backdrop: rgba(0, 0, 0, 0.6);
+
   /* Semantic Status Mapping */
   --broadsage-primary: var(--broadsage-crimson);
+  --broadsage-error: #e0226e;
   --broadsage-bg: var(--broadsage-charcoal);
   --broadsage-bg-accent: var(--broadsage-nocturne);
   --broadsage-text: var(--broadsage-white);
@@ -28,7 +44,7 @@
   --card-foreground: var(--broadsage-white);
   --primary: var(--broadsage-crimson);
   --primary-foreground: var(--broadsage-white);
-  --secondary: var(--broadsage-nocturne);
+  --secondary: #27272A;
   --secondary-foreground: var(--broadsage-white);
   --muted: #27272A;
   --muted-foreground: var(--broadsage-slate);
@@ -41,6 +57,8 @@ html.light {
   --foreground: var(--broadsage-charcoal);
   --card: var(--broadsage-white);
   --card-foreground: var(--broadsage-charcoal);
+  --secondary: #F4F4F5;
+  --secondary-foreground: var(--broadsage-charcoal);
   --muted: #F4F4F5;
   --muted-foreground: #52525B;
   --border: var(--broadsage-border-light);

@@ -4,16 +4,47 @@ import { Meta } from '@storybook/blocks';
 
 # Design Principles
 
-Broadsage's design system is guided by four core principles that keep every product and portal cohesive, fast, and unmistakable.
+Broadsage's design system is built around five core principles that guide every product, dashboard, and portal we ship—ensuring our ethos (*Broad Vision, Sage Guidance, Open to Everyone*) is felt in every interaction.
 
-## 1. Clarity Over Ornament
-Every surface, border, and typographic scale exists to guide attention—never to decorate. Use structural hairlines, generous whitespace, and clear visual hierarchy.
+---
+
+## 1. Purposeful Clarity
+Interfaces should feel calm, scannable, and effortless—even in data-dense portals.
+
+- **Lead with hierarchy**: Use `Plus Jakarta Sans` for headings, `Inter` for body copy, and `JetBrains Mono` for tokens, IDs, and metrics.
+- **Let structure do the work**: Prefer crisp `1px` hairlines and generous spacing over heavy drop shadows or decorative gradients.
+- **Progressive disclosure**: Show what matters first; tuck secondary controls into `Collapsible`, `Sheet`, or `Dialog` panels.
+
+---
 
 ## 2. Unmistakably Broadsage
-Our **Rose-Crimson (`#E11D48`)**, **Deep Nocturne (`#19122F`)**, and **Obsidian Charcoal (`#151515`)** palette anchors every experience. Reserve Rose-Crimson for primary actions, active states, and key focal points.
+Every surface should be recognizable as Broadsage without needing a logo on every card.
 
-## 3. Composable & Consistent
-Build interfaces from shared `@broadsage/ui` primitives and `@broadsage/tokens` rather than one-off styles. Consistency across `brand`, `web`, `docs`, and portals reduces cognitive load for users.
+- **Rose-Crimson (`#E11D48`)**: Primary CTAs, active tabs, focus rings, and key indicators.
+- **Charcoal (`#151515`)**: Primary dark canvas and light-mode primary text.
+- **Alabaster & White (`#FAFAFA` / `#FFFFFF`)**: Clean light-mode canvases and elevated surfaces.
+
+---
+
+## 3. Predictable & Composable
+Developers and users both benefit when patterns behave the same way everywhere.
+
+- **Compose from `@broadsage/ui`**: Build complex views by combining `Field`, `Input`, `Button`, `Card`, and `Table` rather than inventing one-off components.
+- **Consistent feedback**: Every async action shows `Spinner` or `Progress`; every empty list uses `EmptyState`; every destructive action confirms via `AlertDialog`.
+
+---
 
 ## 4. Accessible by Default
-High contrast, keyboard-navigable controls, and semantic HTML are built into every component—never treated as an afterthought.
+Accessibility is a baseline requirement, not an optional polish step.
+
+- **Keyboard-first**: Every interactive control is reachable via `Tab` and clearly framed by our Rose-Crimson focus ring.
+- **Never color alone**: Always pair status colors (`#10B981`, `#F59E0B`, `#e0226e`) with icons and clear text labels.
+- **Verified in Storybook**: Run the **Accessibility** tab (`@storybook/addon-a11y`) on every new component.
+
+---
+
+## 5. Performance & Restraint
+Fast interfaces feel trustworthy.
+
+- Keep bundle sizes lean by importing only what you need from `@broadsage/ui/*`.
+- Avoid unnecessary animations; use subtle `150ms` transitions for hover, focus, and state changes.

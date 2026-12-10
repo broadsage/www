@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import BroadsageEmblem from '@broadsage/ui/broadsage-emblem';
 
 const meta: Meta<typeof BroadsageEmblem> = {
-  title: 'Brand/BroadsageEmblem',
+  title: 'Iconography/BroadsageEmblem',
   component: BroadsageEmblem,
   tags: ['autodocs'],
   argTypes: {

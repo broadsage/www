@@ -1,78 +1,21 @@
 import { Meta } from '@storybook/blocks';
+import { CodeBlock } from '@broadsage/ui/code-block';
 
-<Meta title="Docs Overview/Intro" />
+<Meta title="Docs Overview/Introduction" />
 
-<div
-  className="sb-unstyled"
-  style={{
-    padding: '40px 36px',
-    borderRadius: '12px',
-    background:
-      'radial-gradient(circle at 95% 10%, rgba(225, 29, 72, 0.14) 0%, transparent 45%), linear-gradient(180deg, #19122F 0%, #151515 100%)',
-    color: '#FFFFFF',
-    marginBottom: '36px',
-    border: '1px solid #27272A',
-    borderTop: '3px solid #E11D48',
-    boxShadow: '0 12px 32px -12px rgba(0, 0, 0, 0.25)',
-  }}
->
-  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-    <img
-      src="/broadsage-logo.svg"
-      alt="Broadsage"
-      style={{ height: '26px', width: 'auto', filter: 'brightness(0) invert(1)' }}
-    />
-    <span
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        fontSize: '12px',
-        fontWeight: 600,
-        fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-        padding: '3px 10px',
-        borderRadius: '9999px',
-        backgroundColor: 'rgba(225, 29, 72, 0.22)',
-        color: '#FDA4AF',
-        border: '1px solid rgba(225, 29, 72, 0.45)',
-        lineHeight: 1.4,
-      }}
-    >
-      @broadsage/ui
-    </span>
-  </div>
-  <h1
-    style={{
-      fontSize: '32px',
-      fontWeight: 700,
-      letterSpacing: '-0.02em',
-      margin: '0 0 10px 0',
-      color: '#FFFFFF',
-      lineHeight: 1.2,
-    }}
-  >
-    Broadsage Design System
-  </h1>
-  <p
-    style={{
-      fontSize: '16px',
-      lineHeight: 1.6,
-      color: '#D4D4D8',
-      margin: 0,
-      maxWidth: '640px',
-    }}
-  >
-    The official React component library and design token system for Broadsage web applications.
-    Built for visual consistency, accessibility, and developer velocity.
-  </p>
-</div>
+# Broadsage Design System
+
+The official React component library (`@broadsage/ui`) and design token system (`@broadsage/tokens`) for Broadsage web applications, dashboards, and portals.
+
+---
 
 ## Vision
 
-Broadsage's design system exists to give every product and web experience a **unified, unmistakable Broadsage identity**—combining our Rose-Crimson, Deep Nocturne, and Charcoal visual language with accessible, composable React primitives.
+Broadsage's design system exists to give every product and web experience a **unified, unmistakable Broadsage identity**—combining our Rose-Crimson (`#E11D48`) primary brand color and Charcoal (`#151515`) neutral with accessible, composable React primitives.
 
 - **Consistent by default**: Every app consumes the same `@broadsage/tokens` CSS variables and `@broadsage/ui` components.
 - **Accessible & composable**: Built with semantic HTML, keyboard navigation, and Tailwind CSS v4.
-- **Developer-first**: Zero-boilerplate imports, full TypeScript support, and live interactive documentation here in Storybook.
+- **Developer-first**: Zero-boilerplate imports, full TypeScript support, and live interactive documentation in Storybook.
 
 ---
 
@@ -80,28 +23,34 @@ Broadsage's design system exists to give every product and web experience a **un
 
 ### 1. Add workspace dependencies
 
-```json
-{
+<CodeBlock
+  title="package.json"
+  language="json"
+  code={`{
   "dependencies": {
     "@broadsage/tokens": "workspace:*",
     "@broadsage/ui": "workspace:*"
   }
-}
-```
+}`}
+/>
 
 ### 2. Import Broadsage tokens in `globals.css`
 
-```css
-@import "tailwindcss";
+<CodeBlock
+  title="app/globals.css"
+  language="css"
+  code={`@import "tailwindcss";
 @import "@broadsage/tokens/theme.css";
 @import "@broadsage/tokens/colors.css";
-@source "../../../packages/ui/src";
-```
+@source "../../../packages/ui/src";`}
+/>
 
 ### 3. Use components
 
-```tsx
-import { Button } from '@broadsage/ui/button';
+<CodeBlock
+  title="app/page.tsx"
+  language="tsx"
+  code={`import { Button } from '@broadsage/ui/button';
 import { Badge } from '@broadsage/ui/badge';
 import { Card, CardHeader, CardTitle, CardContent } from '@broadsage/ui/card';
 import BroadsageEmblem from '@broadsage/ui/broadsage-emblem';
@@ -119,30 +68,36 @@ export function Example() {
       </CardContent>
     </Card>
   );
-}
-```
+}`}
+/>
 
 ---
 
 ## Explore the System
 
-- **Foundations**: Color tokens (`Docs/Foundations/Colors`)
-- **Brand**: `BroadsageEmblem`
-- **Primitives**: `Button`, `Badge`, `Card`
-- **Forms**: `Input`, `Textarea`, `Switch`
-- **Feedback**: `Alert`
-- **Navigation**: `Tabs`
-- **Layout**: `SectionHeader`, `Separator`
-- **Controls**: `ThemeToggle`
+Browse the sidebar to test interactive props, accessibility checks, and light/dark themes:
+
+- **Foundations** — Brand colors, `Theme Demo`, typography scale, and `lucide-react` iconography.
+- **Forms & Inputs** — `Field`, `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `DatePicker`, and `Combobox`.
+- **Data & Feedback** — `Table`, `StatCard`, `Chart`, `Alert`, `Toast`, `Spinner`, `Progress`, and `EmptyState`.
+- **Layout & Overlays** — `AppShell`, `Card`, `Tabs`, `Dialog`, `Sheet`, `Drawer`, `DropdownMenu`, and `CodeBlock`.
 
 ---
 
 ## How to Get Involved
 
-1. **Add or update a component** in `packages/ui/src/` (keep it pure library code—no Storybook imports).
+1. **Add or update a component** in `packages/ui/src/` (keep it pure library code—no Storybook imports) and export it from `packages/ui/src/index.ts`.
 2. **Add a story** in `apps/design-system/stories/` importing from `@broadsage/ui/<component>`.
 3. **Preview locally** by running `pnpm --filter @broadsage/design-system dev` and opening `http://localhost:6006`.
-4. **Verify types** across the monorepo with `pnpm check-types`.
+4. **Verify quality** across the monorepo with `pnpm check-types && pnpm lint`.
+
+---
+
+## Compatibility & Support
+
+- **Stack**: React 19, Next.js 16+, Tailwind CSS v4, TypeScript.
+- **Browsers**: Latest Chrome, Firefox, Safari, and Edge.
+- **Questions or Requests**: Open an issue or PR in the `www` monorepo targeting `packages/ui` or `packages/tokens`.
 
 ---
 
