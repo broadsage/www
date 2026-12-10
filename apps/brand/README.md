@@ -90,3 +90,5 @@ npm run build            # Production static build (dist/)
 - **Clearspace:** Maintain at least `0.25 × Height` around standalone marks and `1 × cap-height` around horizontal lockups.
 - **No Distortion:** Always scale proportionally with the aspect ratio locked; never recolor with unapproved hues.
 - **Documentation:** See [COLOR_SYSTEM.md](./guidelines/COLOR_SYSTEM.md), [TYPOGRAPHY.md](./guidelines/TYPOGRAPHY.md), [DO_AND_DONT.md](./guidelines/DO_AND_DONT.md), and [IMPLEMENTATION.md](./guidelines/IMPLEMENTATION.md).
+
+<!-- Cloudflare Workers deployment: brand.broadsage.com -->
