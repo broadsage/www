@@ -7,13 +7,8 @@ const COLOR_GROUPS = [
     title: 'Broadsage Brand Colors',
     items: [
       { name: 'Rose-Crimson (Primary)', token: '--broadsage-crimson', hex: '#E11D48' },
-      { name: 'Charcoal (Neutral)', token: '--broadsage-charcoal', hex: '#151515' },
-    ],
-  },
-  {
-    title: 'Light Surfaces',
-    items: [
-      { name: 'Alabaster', token: '--broadsage-alabaster', hex: '#FAFAFA' },
+      { name: 'Obsidian Charcoal (Neutral)', token: '--broadsage-charcoal', hex: '#151515' },
+      { name: 'Alabaster (Light)', token: '--broadsage-alabaster', hex: '#FAFAFA' },
       { name: 'White', token: '--broadsage-white', hex: '#FFFFFF' },
     ],
   },
@@ -67,7 +62,7 @@ function ThemeDemoView() {
             <h3 className="text-xs font-mono uppercase tracking-wider opacity-60">
               {group.title}
             </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {group.items.map((c) => (
                 <div
                   key={c.name}

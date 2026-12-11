@@ -24,11 +24,19 @@ const masterColors: ColorDefinition[] = [
   },
   {
     name: 'Obsidian Charcoal',
-    role: 'Primary Dark Ground',
+    role: 'Primary Dark Ground & Logo Ink',
     hex: '#151515',
     wcagBadge: '18.14:1 AAA',
-    usage: 'Core dark viewport surface, OS app/avatar tiles, card containers, and light-mode wordmark ink.',
+    usage: 'Core dark viewport surface, logo dark ink, OS app/avatar tiles, and light-mode primary text.',
     textLight: true,
+  },
+  {
+    name: 'Alabaster',
+    role: 'Light Mode Canvas',
+    hex: '#FAFAFA',
+    wcagBadge: '17.36:1 AAA',
+    usage: 'Primary light-mode page background, framing elevated #FFFFFF cards and modals.',
+    textLight: false,
   },
   {
     name: 'Pure White',
@@ -58,6 +66,7 @@ export const ColorPaletteMatrix: React.FC = () => {
     const tailwindV4 = `@theme {
   --color-broadsage-crimson: #E11D48;
   --color-broadsage-charcoal: #151515;
+  --color-broadsage-alabaster: #FAFAFA;
   --color-broadsage-white: #FFFFFF;
 }`;
 
@@ -69,6 +78,7 @@ module.exports = {
         broadsage: {
           crimson: '#E11D48',
           charcoal: '#151515',
+          alabaster: '#FAFAFA',
           white: '#FFFFFF',
         },
       },
@@ -79,6 +89,7 @@ module.exports = {
     const cssVars = `:root {
   --broadsage-crimson: #E11D48;
   --broadsage-charcoal: #151515;
+  --broadsage-alabaster: #FAFAFA;
   --broadsage-white: #FFFFFF;
 }`;
 
@@ -87,6 +98,7 @@ module.exports = {
         broadsage: {
           crimson: { value: '#E11D48', type: 'color' },
           charcoal: { value: '#151515', type: 'color' },
+          alabaster: { value: '#FAFAFA', type: 'color' },
           white: { value: '#FFFFFF', type: 'color' },
         },
       },
