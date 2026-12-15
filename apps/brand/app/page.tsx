@@ -1,6 +1,6 @@
 import Header from '@/components/layout/Header';
 import Hero from '@/components/sections/Hero';
-import SectionHeader from '@broadsage/ui/section-header';
+import SectionHeader from '@/components/ui/SectionHeader';
 import AssetStudio from '@/components/sections/AssetStudio';
 import ClearspaceGuide from '@/components/sections/ClearspaceGuide';
 import ColorPaletteMatrix from '@/components/sections/ColorPaletteMatrix';

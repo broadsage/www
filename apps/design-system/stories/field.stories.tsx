@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Field } from '@broadsage/ui/field';
+import { Field, FieldLabel, FieldDescription, FieldError } from '@broadsage/ui/field';
 import { Input } from '@broadsage/ui/input';
 
 const meta: Meta<typeof Field> = {
@@ -10,26 +10,19 @@ const meta: Meta<typeof Field> = {
 export default meta;
 export const Default: StoryObj<typeof Field> = {
   render: () => (
-    <Field
-      label="Workspace Slug"
-      htmlFor="slug"
-      description="Used in your Broadsage portal URL."
-      required
-      className="max-w-sm"
-    >
+    <Field className="max-w-sm">
+      <FieldLabel htmlFor="slug">Workspace Slug</FieldLabel>
       <Input id="slug" placeholder="broadsage-cloud" />
+      <FieldDescription>Used in your Broadsage portal URL.</FieldDescription>
     </Field>
   ),
 };
 export const WithError: StoryObj<typeof Field> = {
   render: () => (
-    <Field
-      label="Email"
-      htmlFor="email"
-      error="Please enter a valid Broadsage email."
-      className="max-w-sm"
-    >
+    <Field className="max-w-sm">
+      <FieldLabel htmlFor="email">Email</FieldLabel>
       <Input id="email" defaultValue="invalid-email" />
+      <FieldError>Please enter a valid Broadsage email.</FieldError>
     </Field>
   ),
 };

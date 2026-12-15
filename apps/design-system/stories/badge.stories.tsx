@@ -8,7 +8,7 @@ const meta: Meta<typeof Badge> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'crimson', 'nocturne', 'outline'],
+      options: ['default', 'secondary', 'destructive', 'outline'],
     },
   },
 };
@@ -16,14 +16,14 @@ const meta: Meta<typeof Badge> = {
 export default meta;
 type Story = StoryObj<typeof Badge>;
 
-export const Crimson: Story = {
-  args: { variant: 'crimson', children: 'v1.3.0' },
-};
-
-export const Nocturne: Story = {
-  args: { variant: 'nocturne', children: 'Broadsage OS' },
-};
-
 export const Default: Story = {
-  args: { variant: 'default', children: 'Neutral' },
+  args: { variant: 'default', children: 'v1.3.0' },
+};
+
+export const Secondary: Story = {
+  args: { variant: 'secondary', children: 'Broadsage OS' },
+};
+
+export const Outline: Story = {
+  args: { variant: 'outline', children: 'Outline' },
 };

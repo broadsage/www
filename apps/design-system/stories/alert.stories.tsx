@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Alert } from '@broadsage/ui/alert';
+import { Alert, AlertTitle, AlertDescription } from '@broadsage/ui/alert';
 
 const meta: Meta<typeof Alert> = {
   title: 'Feedback/Alert',
@@ -8,7 +8,7 @@ const meta: Meta<typeof Alert> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['info', 'success', 'warning', 'error'],
+      options: ['default', 'destructive'],
     },
   },
 };
@@ -16,26 +16,24 @@ const meta: Meta<typeof Alert> = {
 export default meta;
 type Story = StoryObj<typeof Alert>;
 
-export const Info: Story = {
-  args: {
-    variant: 'info',
-    title: 'Design Token Sync',
-    children: 'All Broadsage apps consume @broadsage/tokens automatically.',
-  },
+export const Default: Story = {
+  render: () => (
+    <Alert className="max-w-md">
+      <AlertTitle>Design Token Sync</AlertTitle>
+      <AlertDescription>
+        All Broadsage apps consume @broadsage/tokens automatically.
+      </AlertDescription>
+    </Alert>
+  ),
 };
 
-export const Error: Story = {
-  args: {
-    variant: 'error',
-    title: 'Action Required',
-    children: 'Please review the brand guidelines before publishing.',
-  },
-};
-
-export const Success: Story = {
-  args: {
-    variant: 'success',
-    title: 'Build Passed',
-    children: 'Storybook static bundle generated cleanly.',
-  },
+export const Destructive: Story = {
+  render: () => (
+    <Alert variant="destructive" className="max-w-md">
+      <AlertTitle>Action Required</AlertTitle>
+      <AlertDescription>
+        Please review the brand guidelines before publishing.
+      </AlertDescription>
+    </Alert>
+  ),
 };

@@ -8,5 +8,5 @@ const meta: Meta<typeof Slider> = {
 };
 export default meta;
 export const Default: StoryObj<typeof Slider> = {
-  args: { defaultValue: 60, min: 0, max: 100, className: 'max-w-xs' },
+  args: { defaultValue: [60], max: 100, step: 1, className: 'max-w-xs' },
 };

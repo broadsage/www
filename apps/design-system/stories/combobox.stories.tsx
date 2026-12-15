@@ -1,6 +1,12 @@
-import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Combobox } from '@broadsage/ui/combobox';
+import {
+  Combobox,
+  ComboboxInput,
+  ComboboxContent,
+  ComboboxList,
+  ComboboxItem,
+  ComboboxEmpty,
+} from '@broadsage/ui/combobox';
 
 const meta: Meta<typeof Combobox> = {
   title: 'Forms/Combobox',
@@ -9,18 +15,17 @@ const meta: Meta<typeof Combobox> = {
 };
 export default meta;
 export const Default: StoryObj<typeof Combobox> = {
-  render: () => {
-    const [val, setVal] = useState('brand');
-    return (
-      <Combobox
-        value={val}
-        onValueChange={setVal}
-        options={[
-          { label: 'Brand Portal', value: 'brand' },
-          { label: 'Design System', value: 'ds' },
-          { label: 'Docs Site', value: 'docs' },
-        ]}
-      />
-    );
-  },
+  render: () => (
+    <Combobox>
+      <ComboboxInput placeholder="Select app..." className="max-w-xs" />
+      <ComboboxContent>
+        <ComboboxEmpty>No apps found.</ComboboxEmpty>
+        <ComboboxList>
+          <ComboboxItem value="brand">Brand Portal</ComboboxItem>
+          <ComboboxItem value="ds">Design System</ComboboxItem>
+          <ComboboxItem value="docs">Docs Site</ComboboxItem>
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  ),
 };

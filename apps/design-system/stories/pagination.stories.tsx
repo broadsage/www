@@ -1,6 +1,12 @@
-import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Pagination } from '@broadsage/ui/pagination';
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationPrevious,
+  PaginationLink,
+  PaginationNext,
+} from '@broadsage/ui/pagination';
 
 const meta: Meta<typeof Pagination> = {
   title: 'Navigation/Pagination',
@@ -9,8 +15,22 @@ const meta: Meta<typeof Pagination> = {
 };
 export default meta;
 export const Default: StoryObj<typeof Pagination> = {
-  render: () => {
-    const [page, setPage] = useState(1);
-    return <Pagination page={page} totalPages={5} onPageChange={setPage} />;
-  },
+  render: () => (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious href="#" />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#" isActive>1</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#">2</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext href="#" />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  ),
 };

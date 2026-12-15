@@ -23,8 +23,11 @@ const preview: Preview = {
     (Story, context) => {
       const theme = context.globals.theme ?? 'light';
       if (typeof document !== 'undefined') {
+        // Theme the whole iframe: tokens recompute on <html>, and the base layer paints
+        // <body> with bg-background / text-foreground; bg-signature adds the brand canvas.
         document.documentElement.classList.toggle('dark', theme === 'dark');
         document.documentElement.classList.toggle('light', theme !== 'dark');
+        document.body.classList.add('bg-signature', 'min-h-screen');
       }
       return Story();
     },
@@ -56,15 +59,8 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
-    backgrounds: {
-      default: 'alabaster',
-      values: [
-        { name: 'alabaster', value: '#FAFAFA' },
-        { name: 'white', value: '#FFFFFF' },
-        { name: 'charcoal', value: '#151515' },
-        { name: 'nocturne', value: '#19122F' },
-      ],
-    },
+    // Canvas colour comes from the theme global via tokens, not the backgrounds addon.
+    backgrounds: { disable: true },
   },
 };
 

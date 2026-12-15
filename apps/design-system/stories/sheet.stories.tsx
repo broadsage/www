@@ -1,6 +1,12 @@
-import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Sheet } from '@broadsage/ui/sheet';
+import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from '@broadsage/ui/sheet';
 import { Button } from '@broadsage/ui/button';
 
 const meta: Meta<typeof Sheet> = {
@@ -10,15 +16,17 @@ const meta: Meta<typeof Sheet> = {
 };
 export default meta;
 export const Default: StoryObj<typeof Sheet> = {
-  render: () => {
-    const [open, setOpen] = useState(false);
-    return (
-      <>
-        <Button variant="outline" onClick={() => setOpen(true)}>Open Sheet</Button>
-        <Sheet open={open} onOpenChange={setOpen} title="Portal Settings" description="Manage your Broadsage workspace.">
-          <p className="text-sm opacity-80">Sheet content goes here.</p>
-        </Sheet>
-      </>
-    );
-  },
+  render: () => (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button variant="outline">Open Sheet</Button>
+      </SheetTrigger>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>Portal Settings</SheetTitle>
+          <SheetDescription>Manage your Broadsage workspace.</SheetDescription>
+        </SheetHeader>
+      </SheetContent>
+    </Sheet>
+  ),
 };

@@ -6,10 +6,12 @@ import { Meta } from '@storybook/blocks';
 
 Broadsage pairs three Google Fonts across all web apps and portals:
 
-| Role | Font Family | CSS Variable |
-| :--- | :--- | :--- |
-| **Display & Headings** | Plus Jakarta Sans | `--font-display` |
-| **Body & UI** | Inter | `--font-inter` |
-| **Code & Tokens** | JetBrains Mono | `--font-mono` |
+| Role | Font Family | Loader variable | Tailwind utility |
+| :--- | :--- | :--- | :--- |
+| **Display & Headings** | Plus Jakarta Sans | `--font-plus-jakarta` | `font-display` |
+| **Body & UI** | Inter | `--font-inter` | `font-sans` (default) |
+| **Code & Tokens** | JetBrains Mono | `--font-jetbrains-mono` | `font-mono` |
+
+Load the fonts with `next/font` using the loader variables above; `@broadsage/tokens` maps them to `font-sans`, `font-display` and `font-mono` with system fallbacks when a font isn't loaded.
 
 Use the `<Text>` component from `@broadsage/ui/text` (`h1`, `h2`, `h3`, `body`, `muted`, `mono`) for consistent typographic hierarchy.

@@ -1,5 +1,8 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { brand } from '@broadsage/tokens/brand';
+import { THEME_STORAGE_KEY } from '@broadsage/ui/theme';
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import BrandBackdrop from '@/components/layout/BrandBackdrop';
 import './globals.css';
 
 const inter = Inter({
@@ -10,15 +13,19 @@ const inter = Inter({
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-display',
+  variable: '--font-plus-jakarta',
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  themeColor: brand.crimson,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://brand.broadsage.com'),
@@ -49,7 +56,7 @@ export const metadata: Metadata = {
 const themeInitScript = `
 (function() {
   try {
-    var saved = localStorage.getItem('broadsage_theme');
+    var saved = localStorage.getItem('${THEME_STORAGE_KEY}');
     var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -74,10 +81,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <meta name="theme-color" content="#E11D48" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="antialiased selection:bg-[#E11D48]/30 selection:text-white min-h-screen flex flex-col">
+      <body className="min-h-screen flex flex-col">
+        <BrandBackdrop />
         {children}
       </body>
     </html>

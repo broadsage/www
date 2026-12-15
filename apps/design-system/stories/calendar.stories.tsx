@@ -11,6 +11,6 @@ export default meta;
 export const Default: StoryObj<typeof Calendar> = {
   render: () => {
     const [date, setDate] = useState<Date | undefined>(new Date());
-    return <Calendar selected={date} onSelect={setDate} />;
+    return <Calendar mode="single" selected={date} onSelect={setDate} className="rounded-md border" />;
   },
 };

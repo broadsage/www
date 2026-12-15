@@ -1,34 +1,45 @@
+import { brand } from '@broadsage/tokens/brand';
 import { addons } from 'storybook/internal/manager-api';
 import { create } from 'storybook/internal/theming/create';
+
+// The manager UI doesn't load the token CSS, so neutrals are derived from brand constants
+// as translucent charcoal (Storybook's theming needs concrete colour strings, not var()).
+const tint = (hex: string, alpha: number) => {
+  const n = Number.parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+};
+
+const mutedText = tint(brand.charcoal, 0.72);
+const hairline = tint(brand.charcoal, 0.12);
 
 const broadsageTheme = create({
   base: 'light',
   brandTitle: 'Broadsage',
   brandUrl: 'https://brand.broadsage.com',
-  brandImage: '/broadsage-logo.svg',
+  brandImage: '/logos/broadsage_logo_horizontal_light.svg',
   brandTarget: '_blank',
 
-  colorPrimary: '#E11D48',
-  colorSecondary: '#E11D48',
+  colorPrimary: brand.crimson,
+  colorSecondary: brand.crimson,
 
-  appBg: '#FAFAFA',
-  appContentBg: '#FFFFFF',
-  appPreviewBg: '#FFFFFF',
-  appBorderColor: '#E4E4E7',
+  appBg: brand.alabaster,
+  appContentBg: brand.white,
+  appPreviewBg: brand.white,
+  appBorderColor: hairline,
   appBorderRadius: 8,
 
-  textColor: '#151515',
-  textInverseColor: '#FFFFFF',
-  textMutedColor: '#52525B',
+  textColor: brand.charcoal,
+  textInverseColor: brand.white,
+  textMutedColor: mutedText,
 
-  barTextColor: '#52525B',
-  barSelectedColor: '#E11D48',
-  barHoverColor: '#151515',
-  barBg: '#FFFFFF',
+  barTextColor: mutedText,
+  barSelectedColor: brand.crimson,
+  barHoverColor: brand.charcoal,
+  barBg: brand.white,
 
-  inputBg: '#FFFFFF',
-  inputBorder: '#E4E4E7',
-  inputTextColor: '#151515',
+  inputBg: brand.white,
+  inputBorder: hairline,
+  inputTextColor: brand.charcoal,
   inputBorderRadius: 6,
 });
 
@@ -42,16 +53,18 @@ if (typeof document !== 'undefined') {
     #storybook-explorer-tree a:hover,
     #storybook-explorer-tree button:hover,
     #storybook-explorer-tree [data-nodetype]:hover {
-      background: rgba(59, 130, 246, 0.12) !important;
+      background: ${tint(brand.charcoal, 0.06)} !important;
     }
     #storybook-explorer-tree [data-nodetype="component"][aria-expanded="true"],
     #storybook-explorer-tree [data-nodetype="component"][aria-expanded="true"]:hover {
-      background: rgba(225, 29, 72, 0.12) !important;
+      background: ${tint(brand.crimson, 0.12)} !important;
     }
     #storybook-explorer-tree [data-selected="true"],
-    #storybook-explorer-tree [data-selected="true"]:hover {
-      background: #E11D48 !important;
-      color: #FFFFFF !important;
+    #storybook-explorer-tree [data-selected="true"]:hover,
+    #storybook-explorer-tree [data-selected="true"] > a,
+    #storybook-explorer-tree [data-selected="true"] > button {
+      background: ${brand.crimson} !important;
+      color: ${brand.white} !important;
     }
   `;
   document.head.appendChild(style);

@@ -1,0 +1,11 @@
+{
+  "$description": "Broadsage brand constants. Theme-independent. Source of truth for brand.css and brand.mjs (run `pnpm --filter @broadsage/tokens generate`).",
+  "crimson": { "value": "#E11D48", "description": "Rose Crimson — primary mark, primary actions" },
+  "crimson-hover": { "value": "#BE123C", "description": "Pressed/hover state for crimson fills" },
+  "crimson-soft": { "value": "#FB7185", "description": "Soft Rose — crimson highlight on dark brand surfaces" },
+  "charcoal": { "value": "#151515", "description": "Obsidian Charcoal — dark ground and light-mode wordmark ink" },
+  "white": { "value": "#FFFFFF", "description": "Pure White — dark-mode wordmark and light cards" },
+  "alabaster": { "value": "#FAFAFA", "description": "Soft Alabaster — neutral light ground for print and assets" },
+  "nocturne": { "value": "#19122F", "description": "Deep Nocturne — emblem tile and informational brand surface" },
+  "nocturne-border": { "value": "#2A204C", "description": "Hairline border for Deep Nocturne surfaces" }
+}

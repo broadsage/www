@@ -1,5 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Carousel } from '@broadsage/ui/carousel';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from '@broadsage/ui/carousel';
+import { Card, CardContent } from '@broadsage/ui/card';
 
 const meta: Meta<typeof Carousel> = {
   title: 'Data Display/Carousel',
@@ -8,11 +15,23 @@ const meta: Meta<typeof Carousel> = {
 };
 export default meta;
 export const Default: StoryObj<typeof Carousel> = {
-  args: {
-    items: [
-      <div key="1" className="text-center font-medium">Slide 1 — Broadsage Brand</div>,
-      <div key="2" className="text-center font-medium">Slide 2 — Design Tokens</div>,
-      <div key="3" className="text-center font-medium">Slide 3 — Portal UI</div>,
-    ],
-  },
+  render: () => (
+    <div className="px-12 max-w-sm">
+      <Carousel>
+        <CarouselContent>
+          {['Broadsage Brand', 'Design Tokens', 'Portal UI'].map((label) => (
+            <CarouselItem key={label}>
+              <Card>
+                <CardContent className="flex aspect-video items-center justify-center p-6 font-medium">
+                  {label}
+                </CardContent>
+              </Card>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </Carousel>
+    </div>
+  ),
 };

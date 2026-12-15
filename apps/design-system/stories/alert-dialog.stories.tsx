@@ -1,6 +1,15 @@
-import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { AlertDialog } from '@broadsage/ui/alert-dialog';
+import {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogCancel,
+  AlertDialogAction,
+} from '@broadsage/ui/alert-dialog';
 import { Button } from '@broadsage/ui/button';
 
 const meta: Meta<typeof AlertDialog> = {
@@ -10,19 +19,21 @@ const meta: Meta<typeof AlertDialog> = {
 };
 export default meta;
 export const Default: StoryObj<typeof AlertDialog> = {
-  render: () => {
-    const [open, setOpen] = useState(false);
-    return (
-      <>
-        <Button variant="primary" onClick={() => setOpen(true)}>Delete Project</Button>
-        <AlertDialog
-          open={open}
-          onOpenChange={setOpen}
-          title="Are you sure?"
-          description="This action cannot be undone."
-          confirmLabel="Delete"
-        />
-      </>
-    );
-  },
+  render: () => (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant="destructive">Delete Project</Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+          <AlertDialogDescription>This action cannot be undone.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction>Delete</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  ),
 };

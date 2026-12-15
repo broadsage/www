@@ -28,21 +28,21 @@ function highlightLine(line: string): React.ReactNode[] {
       nodes.push(line.slice(lastIndex, match.index));
     }
     const token = match[0];
-    let color = '#E4E4E7';
+    let color = 'var(--code-foreground)';
     if (token.startsWith('//') || token.startsWith('/*')) {
-      color = '#71717A';
+      color = 'var(--code-comment)';
     } else if (token.startsWith('"') || token.startsWith("'") || token.startsWith('`')) {
-      color = '#A7F3D0';
+      color = 'var(--code-string)';
     } else if (
       /^(import|from|export|function|return|const|let|var|type|interface|@import|@source)$/.test(
         token,
       )
     ) {
-      color = '#FB7185';
+      color = 'var(--code-keyword)';
     } else if (token.startsWith('<') || token === '/>' || token === '>') {
-      color = '#93C5FD';
+      color = 'var(--code-tag)';
     } else if (/^[{}()[\]:.,;=]$/.test(token)) {
-      color = '#A1A1AA';
+      color = 'var(--code-punctuation)';
     }
 
     nodes.push(
@@ -74,22 +74,23 @@ export function CodeBlock({
   return (
     <div
       className={cn(
-        'my-4 rounded-xl border border-black/10 dark:border-white/10 bg-[#18181F] text-zinc-100 overflow-hidden shadow-md',
+        // Code surfaces are always dark; scoping `dark` keeps nested semantic tokens consistent.
+        'dark my-4 rounded-xl border border-code-border bg-code-background text-code-foreground overflow-hidden shadow-md',
         className,
       )}
     >
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-[#20202A]">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-code-border bg-code-header">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#E11D48]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+            <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+            <span className="h-2.5 w-2.5 rounded-full bg-warning/80" />
+            <span className="h-2.5 w-2.5 rounded-full bg-success/80" />
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300">
-            <Terminal className="h-3.5 w-3.5 text-[#E11D48]" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
+            <Terminal className="h-3.5 w-3.5 text-brand" />
             {title}
             {language && (
-              <span className="ml-1 rounded bg-white/5 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-zinc-400">
+              <span className="ml-1 rounded bg-secondary px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-subtle-foreground">
                 {language}
               </span>
             )}
@@ -100,10 +101,10 @@ export function CodeBlock({
           onClick={() => copy(code, 'code')}
           aria-label={copied ? 'Copied' : 'Copy code'}
           title={copied ? 'Copied!' : 'Copy code'}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-white/5 text-zinc-200 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-code-border bg-secondary text-muted-foreground hover:bg-secondary-hover hover:text-foreground transition-colors cursor-pointer"
         >
           {copied ? (
-            <Check className="h-3.5 w-3.5 text-emerald-400" />
+            <Check className="h-3.5 w-3.5 text-success-foreground" />
           ) : (
             <Copy className="h-3.5 w-3.5" />
           )}
@@ -117,12 +118,12 @@ export function CodeBlock({
             <div
               key={i}
               className={cn(
-                'flex px-4 transition-colors hover:bg-white/[0.04]',
-                isHighlighted && 'bg-[#E11D48]/15 border-l-2 border-[#E11D48]',
+                'flex px-4 transition-colors hover:bg-surface-hover/40',
+                isHighlighted && 'bg-primary/15 border-l-2 border-primary',
               )}
             >
               {showLineNumbers && (
-                <span className="select-none w-9 shrink-0 pr-3 mr-4 text-right text-zinc-500 border-r border-white/10">
+                <span className="select-none w-9 shrink-0 pr-3 mr-4 text-right text-subtle-foreground border-r border-code-border">
                   {lineNum}
                 </span>
               )}

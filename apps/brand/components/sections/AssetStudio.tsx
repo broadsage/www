@@ -6,6 +6,7 @@ import { Download, Copy, Check, Sparkles } from 'lucide-react';
 import { useClipboard } from '@broadsage/ui/use-clipboard';
 import { serializeSvg, downloadMasterSvg, exportSvgToPng } from '@/lib/svgExport';
 import { BRAND_ARCHIVE_HREF, BRAND_ARCHIVE_FILENAME, BRAND_ARCHIVE_SIZE } from '@/config/brand';
+import { brand } from '@broadsage/tokens/brand';
 
 interface LogoMarkSpec {
   id: BroadsageEmblemProps['variant'];
@@ -21,8 +22,11 @@ interface LogoMarkSpec {
   isLightPreview?: boolean;
 }
 
-const NEUTRAL_BADGE =
-  'dark:bg-zinc-900 bg-zinc-100 dark:text-zinc-300 text-zinc-700 border dark:border-zinc-800 border-zinc-300';
+const NEUTRAL_BADGE = 'bg-secondary text-muted-foreground border border-border-strong';
+
+// Scoped theme (`dark`/`light`) is applied on the canvas element, so these follow it.
+const CHECKER_DARK_GROUND = 'checker border border-border';
+const CHECKER_LIGHT_GROUND = 'checker border border-border-strong shadow-inner';
 
 const logoMarks: LogoMarkSpec[] = [
   {
@@ -31,10 +35,10 @@ const logoMarks: LogoMarkSpec[] = [
     filename: 'broadsage_logo_mark.svg',
     badge: 'Master Mark',
     groundName: 'Transparent',
-    groundClass: 'bg-checker-dark border border-zinc-800',
+    groundClass: CHECKER_DARK_GROUND,
     previewContainerClass: 'w-20 h-20 sm:w-24 sm:h-24',
     dimensions: '200 × 200 (Vector)',
-    description: 'Primary transparent 30° isometric folded "b" emblem in Rose Crimson (#E11D48).',
+    description: `Primary transparent 30° isometric folded "b" emblem in Rose Crimson (${brand.crimson}).`,
     targetPngWidth: 2048,
   },
   {
@@ -43,10 +47,10 @@ const logoMarks: LogoMarkSpec[] = [
     filename: 'broadsage_logo_horizontal.svg',
     badge: 'Dark UI',
     groundName: 'Transparent',
-    groundClass: 'bg-checker-dark border border-zinc-800',
+    groundClass: CHECKER_DARK_GROUND,
     previewContainerClass: 'w-full max-w-[215px] sm:max-w-[235px]',
     dimensions: '440 × 120 (Wide)',
-    description: 'Transparent horizontal lockup pairing the Rose Crimson "b" with Pure White (#FFFFFF) type.',
+    description: `Transparent horizontal lockup pairing the Rose Crimson "b" with Pure White (${brand.white}) type.`,
     targetPngWidth: 3520,
   },
   {
@@ -55,10 +59,10 @@ const logoMarks: LogoMarkSpec[] = [
     filename: 'broadsage_logo_horizontal_light.svg',
     badge: 'Light UI',
     groundName: 'Transparent',
-    groundClass: 'bg-checker-light border border-zinc-300 shadow-inner',
+    groundClass: CHECKER_LIGHT_GROUND,
     previewContainerClass: 'w-full max-w-[215px] sm:max-w-[235px]',
     dimensions: '440 × 120 (Wide)',
-    description: 'Transparent light-mode lockup in Rose Crimson (#E11D48) + Obsidian Charcoal (#151515) type.',
+    description: `Transparent light-mode lockup in Rose Crimson (${brand.crimson}) + Obsidian Charcoal (${brand.charcoal}) type.`,
     targetPngWidth: 3520,
     isLightPreview: true,
   },
@@ -68,7 +72,7 @@ const logoMarks: LogoMarkSpec[] = [
     filename: 'broadsage_app_icon.svg',
     badge: 'App Tile',
     groundName: 'macOS & Linux',
-    groundClass: 'bg-[#151515] border border-zinc-800',
+    groundClass: 'bg-broadsage-charcoal border border-border',
     previewContainerClass: 'w-20 h-20 sm:w-24 sm:h-24',
     dimensions: '1024 × 1024 (Squircle)',
     description: 'Contained continuous-squircle icon for OS docks, desktop launchers, and app stores.',
@@ -80,10 +84,10 @@ const logoMarks: LogoMarkSpec[] = [
     filename: 'broadsage_logo_monochrome_black.svg',
     badge: 'Print / Light',
     groundName: 'Transparent',
-    groundClass: 'bg-checker-light border border-zinc-300 shadow-inner',
+    groundClass: CHECKER_LIGHT_GROUND,
     previewContainerClass: 'w-20 h-20 sm:w-24 sm:h-24',
     dimensions: '200 × 200 (Vector)',
-    description: 'Transparent single-ink Obsidian Charcoal (#151515) mark for print, docs, and engraving.',
+    description: `Transparent single-ink Obsidian Charcoal (${brand.charcoal}) mark for print, docs, and engraving.`,
     targetPngWidth: 2048,
     isLightPreview: true,
   },
@@ -93,10 +97,10 @@ const logoMarks: LogoMarkSpec[] = [
     filename: 'broadsage_logo_monochrome_white.svg',
     badge: 'Dark / Stencil',
     groundName: 'Transparent',
-    groundClass: 'bg-checker-dark border border-zinc-800',
+    groundClass: CHECKER_DARK_GROUND,
     previewContainerClass: 'w-20 h-20 sm:w-24 sm:h-24',
     dimensions: '200 × 200 (Vector)',
-    description: 'Transparent single-ink Pure White (#FFFFFF) mark for dark UIs, overlays, and apparel.',
+    description: `Transparent single-ink Pure White (${brand.white}) mark for dark UIs, overlays, and apparel.`,
     targetPngWidth: 2048,
   },
   {
@@ -105,10 +109,10 @@ const logoMarks: LogoMarkSpec[] = [
     filename: 'broadsage_logo_horizontal_mono_black.svg',
     badge: '1-Ink Print',
     groundName: 'Transparent',
-    groundClass: 'bg-checker-light border border-zinc-300 shadow-inner',
+    groundClass: CHECKER_LIGHT_GROUND,
     previewContainerClass: 'w-full max-w-[215px] sm:max-w-[235px]',
     dimensions: '440 × 120 (Wide)',
-    description: 'Transparent 1-bit Obsidian Charcoal (#151515) horizontal lockup for monochrome media.',
+    description: `Transparent 1-bit Obsidian Charcoal (${brand.charcoal}) horizontal lockup for monochrome media.`,
     targetPngWidth: 3520,
     isLightPreview: true,
   },
@@ -118,10 +122,10 @@ const logoMarks: LogoMarkSpec[] = [
     filename: 'broadsage_logo_horizontal_mono_white.svg',
     badge: '1-Ink Dark',
     groundName: 'Transparent',
-    groundClass: 'bg-checker-dark border border-zinc-800',
+    groundClass: CHECKER_DARK_GROUND,
     previewContainerClass: 'w-full max-w-[215px] sm:max-w-[235px]',
     dimensions: '440 × 120 (Wide)',
-    description: 'Transparent 1-bit Pure White (#FFFFFF) horizontal lockup for photography and crimson bars.',
+    description: `Transparent 1-bit Pure White (${brand.white}) horizontal lockup for photography and crimson bars.`,
     targetPngWidth: 3520,
   },
 ];
@@ -173,16 +177,16 @@ export const AssetStudio: React.FC = () => {
   };
 
   const actionButtonClass =
-    'inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg dark:bg-zinc-900 dark:hover:bg-rose-500/10 dark:text-zinc-200 dark:border-zinc-800 bg-white hover:bg-rose-50/70 text-[#151515] hover:text-[#E11D48] dark:hover:text-rose-400 border border-zinc-300 hover:border-[#E11D48]/50 font-semibold text-[11px] transition-all active:scale-95 shadow-2xs';
+    'inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-card hover:bg-brand-subtle text-foreground hover:text-brand border border-border-strong hover:border-primary/50 font-semibold text-[11px] transition-all active:scale-95 shadow-2xs';
 
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Live Canvas Background Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl dark:bg-[#18181B] bg-[#FAFAFA] border dark:border-zinc-800 border-zinc-200">
-        <span className="text-xs font-semibold dark:text-zinc-300 text-zinc-700">
-          Preview Canvas: <span className="font-normal dark:text-zinc-400 text-zinc-500">Test transparent marks on any surface</span>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-surface border border-border">
+        <span className="text-xs font-semibold text-muted-foreground">
+          Preview Canvas: <span className="font-normal text-subtle-foreground">Test transparent marks on any surface</span>
         </span>
-        <div className="flex items-center gap-1 p-1 rounded-lg dark:bg-zinc-900 bg-white border dark:border-zinc-800 border-zinc-200 overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-card border border-border overflow-x-auto">
           {CANVAS_OPTIONS.map((opt) => (
             <button
               key={opt.id}
@@ -190,8 +194,8 @@ export const AssetStudio: React.FC = () => {
               onClick={() => setCanvasMode(opt.id)}
               className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all ${
                 canvasMode === opt.id
-                  ? 'bg-[#E11D48] text-white preserve-white shadow-xs'
-                  : 'dark:text-zinc-400 text-zinc-600 hover:text-[#151515] dark:hover:text-white'
+                  ? 'bg-primary text-primary-foreground shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               {opt.label}
@@ -210,20 +214,18 @@ export const AssetStudio: React.FC = () => {
           let resolvedLight = mark.isLightPreview;
 
           if (canvasMode === 'checker') {
-            resolvedGroundClass = mark.isLightPreview
-              ? 'bg-checker-light border border-zinc-300 shadow-inner'
-              : 'bg-checker-dark border border-zinc-800';
+            resolvedGroundClass = mark.isLightPreview ? CHECKER_LIGHT_GROUND : CHECKER_DARK_GROUND;
             resolvedGroundName = 'Transparent';
           } else if (canvasMode === 'white') {
-            resolvedGroundClass = 'bg-[#FFFFFF] border border-zinc-300 shadow-inner';
+            resolvedGroundClass = 'bg-broadsage-white border border-border-strong shadow-inner';
             resolvedGroundName = 'Pure White';
             resolvedLight = true;
           } else if (canvasMode === 'charcoal') {
-            resolvedGroundClass = 'bg-[#151515] border border-zinc-800';
+            resolvedGroundClass = 'bg-broadsage-charcoal border border-border';
             resolvedGroundName = 'Charcoal';
             resolvedLight = false;
           } else if (canvasMode === 'crimson') {
-            resolvedGroundClass = 'bg-[#E11D48] border border-rose-700';
+            resolvedGroundClass = 'bg-broadsage-crimson border border-broadsage-crimson-hover';
             resolvedGroundName = 'Rose Crimson';
             resolvedLight = false;
           }
@@ -231,14 +233,14 @@ export const AssetStudio: React.FC = () => {
           return (
             <div
               key={mark.id}
-              className="glass-panel rounded-xl border dark:border-zinc-800 border-zinc-200 hover:border-zinc-600 dark:hover:border-zinc-700 transition-all duration-300 flex flex-col overflow-hidden shadow-md hover:shadow-lg group"
+              className="panel hover:border-border-strong transition-all duration-300 flex flex-col overflow-hidden group"
             >
-              <div className="px-3.5 py-2.5 border-b dark:border-zinc-800 border-zinc-200 dark:bg-[#18181B] bg-[#FAFAFA] flex items-center justify-between gap-2 flex-shrink-0">
+              <div className="px-3.5 py-2.5 border-b border-border bg-surface flex items-center justify-between gap-2 flex-shrink-0">
                 <div className="space-y-0.5 min-w-0">
-                  <h3 className="text-sm font-bold dark:text-white text-[#151515] tracking-tight truncate">
+                  <h3 className="text-sm font-bold text-foreground tracking-tight truncate">
                     {mark.title}
                   </h3>
-                  <p className="text-[10px] dark:text-zinc-400 text-zinc-500 font-mono">
+                  <p className="text-[10px] text-subtle-foreground font-mono">
                     {mark.dimensions}
                   </p>
                 </div>
@@ -249,24 +251,22 @@ export const AssetStudio: React.FC = () => {
                 </span>
               </div>
 
-              <div className="flex-1 p-3 sm:p-3.5 flex flex-col items-center justify-center relative min-h-[155px] sm:min-h-[165px] dark:bg-[#151515] bg-zinc-100/70">
+              <div className="flex-1 p-3 sm:p-3.5 flex flex-col items-center justify-center relative min-h-[155px] sm:min-h-[165px] bg-muted/70">
                 <div
-                  className={`w-full h-full min-h-[110px] sm:min-h-[118px] p-2 sm:p-3 rounded-lg ${resolvedGroundClass} ${
-                    !resolvedLight ? 'preserve-dark' : ''
-                  } flex items-center justify-center transition-all duration-300 group-hover:scale-[1.02] shadow-xs relative`}
+                  className={`w-full h-full min-h-[110px] sm:min-h-[118px] p-2 sm:p-3 rounded-lg ${resolvedLight ? 'light' : 'dark'} ${resolvedGroundClass} flex items-center justify-center transition-all duration-300 group-hover:scale-[1.02] shadow-xs relative`}
                 >
                   <div className={mark.previewContainerClass}>
                     <BroadsageEmblem id={`mark-svg-${mark.id}`} variant={mark.id} size="100%" />
                   </div>
                 </div>
 
-                <span className="mt-1.5 text-[9px] font-mono font-medium tracking-wider uppercase px-2 py-0.5 rounded-full dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-400 bg-white border border-zinc-300 text-zinc-700 shadow-2xs">
-                  Canvas: <strong className="dark:text-zinc-200 text-[#151515]">{resolvedGroundName}</strong>
+                <span className="mt-1.5 text-[9px] font-mono font-medium tracking-wider uppercase px-2 py-0.5 rounded-full bg-card border border-border-strong text-muted-foreground shadow-2xs">
+                  Canvas: <strong className="text-foreground">{resolvedGroundName}</strong>
                 </span>
               </div>
 
-              <div className="p-3 sm:p-3.5 dark:bg-[#18181B] bg-[#FAFAFA] border-t dark:border-zinc-800 border-zinc-200 space-y-2.5 flex-shrink-0">
-                <p className="text-[11px] dark:text-zinc-400 text-zinc-600 leading-snug min-h-[30px] line-clamp-2">
+              <div className="p-3 sm:p-3.5 bg-surface border-t border-border space-y-2.5 flex-shrink-0">
+                <p className="text-[11px] text-muted-foreground leading-snug min-h-[30px] line-clamp-2">
                   {mark.description}
                 </p>
 
@@ -278,12 +278,12 @@ export const AssetStudio: React.FC = () => {
                   >
                     {isCopied ? (
                       <>
-                        <Check className="w-3 h-3 text-emerald-400" />
-                        <span className="text-emerald-400 font-bold">Copied</span>
+                        <Check className="w-3 h-3 text-success-foreground" />
+                        <span className="text-success-foreground font-bold">Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3 h-3 dark:text-zinc-400 text-zinc-600" />
+                        <Copy className="w-3 h-3 text-muted-foreground" />
                         <span>Copy</span>
                       </>
                     )}
@@ -294,7 +294,7 @@ export const AssetStudio: React.FC = () => {
                     className={actionButtonClass}
                     title={`Download vector file ${mark.filename}`}
                   >
-                    <Download className="w-3 h-3 dark:text-zinc-400 text-zinc-600" />
+                    <Download className="w-3 h-3 text-muted-foreground" />
                     <span>SVG</span>
                   </button>
 
@@ -305,10 +305,10 @@ export const AssetStudio: React.FC = () => {
                     title={`Export transparent high-resolution PNG (${mark.targetPngWidth}px)`}
                   >
                     {isExporting ? (
-                      <span className="text-zinc-400 font-mono text-[10px] animate-pulse">...</span>
+                      <span className="text-subtle-foreground font-mono text-[10px] animate-pulse">...</span>
                     ) : (
                       <>
-                        <Sparkles className="w-3 h-3 text-[#E11D48] dark:text-rose-400" />
+                        <Sparkles className="w-3 h-3 text-brand" />
                         <span>PNG</span>
                       </>
                     )}
@@ -321,14 +321,14 @@ export const AssetStudio: React.FC = () => {
       </div>
 
       {/* 1-Click Brand Kit Banner */}
-      <div className="p-3.5 sm:p-4 rounded-xl theme-banner-gradient border dark:border-zinc-800 border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 shadow-md">
+      <div className="panel-sheen-brand p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
         <div className="flex items-center gap-3 text-center sm:text-left">
-          <div className="w-9 h-9 rounded-lg dark:bg-zinc-900 bg-zinc-100 border dark:border-zinc-800 border-zinc-300 flex items-center justify-center text-[#E11D48] dark:text-rose-400 flex-shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-secondary border border-border-strong flex items-center justify-center text-brand flex-shrink-0">
             <Download className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="text-sm font-bold dark:text-white text-[#151515]">Need the Entire Brand Kit at Once?</h4>
-            <p className="text-xs dark:text-zinc-400 text-zinc-600">
+            <h4 className="text-sm font-bold text-foreground">Need the Entire Brand Kit at Once?</h4>
+            <p className="text-xs text-muted-foreground">
               Download all 10 transparent logos, platform icons, design tokens, and usage rules in one archive.
             </p>
           </div>
@@ -337,10 +337,10 @@ export const AssetStudio: React.FC = () => {
         <a
           href={BRAND_ARCHIVE_HREF}
           download={BRAND_ARCHIVE_FILENAME}
-          className="preserve-white flex items-center gap-2 px-4 py-2 rounded-xl bg-[#E11D48] hover:bg-[#BE123C] text-white font-bold text-xs shadow-md shadow-rose-950/25 transition-all hover:scale-[1.02] whitespace-nowrap"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover text-primary-foreground font-bold text-xs shadow-md shadow-primary/20 transition-all hover:scale-[1.02] whitespace-nowrap"
         >
           <span>Download Brand Kit (ZIP)</span>
-          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/25 text-white">
+          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-overlay/40 text-primary-foreground">
             {BRAND_ARCHIVE_SIZE}
           </span>
         </a>

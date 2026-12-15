@@ -1,6 +1,9 @@
 @import "tailwindcss";
-@import "@broadsage/tokens/theme.css";
-@import "@broadsage/tokens/colors.css";
+@import "@broadsage/tokens/tailwind.css";
 @source "../../../packages/ui/src";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Docs-mode story frames follow the active theme instead of Storybook's fixed white. */
+.docs-story {
+  background-color: var(--background) !important;
+  color: var(--foreground);
+}

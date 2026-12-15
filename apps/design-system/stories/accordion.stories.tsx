@@ -1,5 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Accordion, AccordionItem } from '@broadsage/ui/accordion';
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from '@broadsage/ui/accordion';
 
 const meta: Meta<typeof Accordion> = {
   title: 'Navigation/Accordion',
@@ -9,12 +14,18 @@ const meta: Meta<typeof Accordion> = {
 export default meta;
 export const Default: StoryObj<typeof Accordion> = {
   render: () => (
-    <Accordion className="max-w-md">
-      <AccordionItem title="What is Broadsage UI?" defaultOpen>
-        A unified React component library built with Broadsage brand tokens.
+    <Accordion type="single" collapsible defaultValue="item-1" className="max-w-md">
+      <AccordionItem value="item-1">
+        <AccordionTrigger>What is Broadsage UI?</AccordionTrigger>
+        <AccordionContent>
+          A unified React component library built with official shadcn/ui and Broadsage tokens.
+        </AccordionContent>
       </AccordionItem>
-      <AccordionItem title="How do I install it?">
-        Add @broadsage/ui and @broadsage/tokens to your workspace dependencies.
+      <AccordionItem value="item-2">
+        <AccordionTrigger>How do I install it?</AccordionTrigger>
+        <AccordionContent>
+          Add @broadsage/ui and @broadsage/tokens to your workspace dependencies.
+        </AccordionContent>
       </AccordionItem>
     </Accordion>
   ),

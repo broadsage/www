@@ -56,7 +56,7 @@ broadsage-brand-kit/
 │       ├── broadsage_logo_avatar.svg
 │       └── broadsage_favicon.svg
 ├── src/                                # Astro + React 19 brand portal
-├── tokens/                             # CSS variables, JSON tokens & Tailwind config
+├── tokens/                             # CSS palette, semantic tokens & JSON (source: packages/tokens/src)
 ├── scripts/                            # ZIP asset packager
 └── guidelines/                         # Detailed color, typography, usage & implementation docs
 ```
@@ -75,11 +75,11 @@ npm run build            # Production static build (dist/)
 ### Using Design Tokens
 
 ```css
-@import "./tokens/colors.css";
+@import "./tokens/index.css";
 
 .brand-accent {
-  background-color: var(--broadsage-charcoal);
-  color: var(--broadsage-crimson);
+  background-color: var(--background);
+  color: var(--primary);
 }
 ```
 

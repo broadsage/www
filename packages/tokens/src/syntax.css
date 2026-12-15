@@ -1,0 +1,12 @@
+/* Syntax theme for code surfaces. Code blocks are always rendered dark, so these are theme-independent. */
+:root {
+  --code-background: #161618;
+  --code-header: #1f1f23;
+  --code-border: rgb(255 255 255 / 0.1);
+  --code-foreground: #e4e4e7;
+  --code-comment: #8b8b94;
+  --code-string: #a7f3d0;
+  --code-keyword: #fb7185;
+  --code-tag: #93c5fd;
+  --code-punctuation: #a1a1aa;
+}

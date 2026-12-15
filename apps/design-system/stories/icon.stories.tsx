@@ -46,9 +46,9 @@ function IconsOverviewView() {
                 type="button"
                 onClick={() => copy(`<${name} className="h-4 w-4" />`, name)}
                 title={`Copy <${name} />`}
-                className="flex flex-col items-center justify-center gap-2 rounded-xl border border-black/10 dark:border-white/10 p-4 bg-white dark:bg-[#1C1C21] hover:border-[#E11D48]/50 transition-colors cursor-pointer"
+                className="flex flex-col items-center justify-center gap-2 rounded-xl border border-border p-4 bg-card text-card-foreground hover:border-brand-border transition-colors cursor-pointer"
               >
-                <Icon className="h-5 w-5 text-[#E11D48]" />
+                <Icon className="h-5 w-5 text-brand" />
                 <span className="text-[11px] font-mono opacity-75 truncate max-w-full">
                   {isCopied ? 'Copied!' : name}
                 </span>

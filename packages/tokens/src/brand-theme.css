@@ -1,0 +1,11 @@
+/* Generated from brand.json by scripts/generate.mjs — do not edit. */
+@theme inline {
+  --color-broadsage-crimson: var(--broadsage-crimson);
+  --color-broadsage-crimson-hover: var(--broadsage-crimson-hover);
+  --color-broadsage-crimson-soft: var(--broadsage-crimson-soft);
+  --color-broadsage-charcoal: var(--broadsage-charcoal);
+  --color-broadsage-white: var(--broadsage-white);
+  --color-broadsage-alabaster: var(--broadsage-alabaster);
+  --color-broadsage-nocturne: var(--broadsage-nocturne);
+  --color-broadsage-nocturne-border: var(--broadsage-nocturne-border);
+}

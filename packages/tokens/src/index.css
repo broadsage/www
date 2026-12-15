@@ -1,0 +1,15 @@
+/*
+ * Framework-agnostic tokens: palette → brand constants → semantic roles.
+ * Light palettes precede dark ones so `.dark` wins over `:root` at equal specificity.
+ */
+@import "./palette/background-light.css";
+@import "./palette/gray-light.css";
+@import "./palette/crimson-light.css";
+@import "./palette/status-light.css";
+@import "./palette/background-dark.css";
+@import "./palette/gray-dark.css";
+@import "./palette/crimson-dark.css";
+@import "./palette/status-dark.css";
+@import "./brand.css";
+@import "./syntax.css";
+@import "./semantic.css";

@@ -1,3 +1,4 @@
+import { brand } from '@broadsage/tokens/brand';
 import { Meta } from '@storybook/blocks';
 import { CodeBlock } from '@broadsage/ui/code-block';
 
@@ -11,7 +12,7 @@ The official React component library (`@broadsage/ui`) and design token system (
 
 ## Vision
 
-Broadsage's design system exists to give every product and web experience a **unified, unmistakable Broadsage identity**—combining our Rose-Crimson (`#E11D48`) primary brand color and Obsidian Charcoal (`#151515`) neutral with accessible, composable React primitives.
+Broadsage's design system exists to give every product and web experience a **unified, unmistakable Broadsage identity**—combining our Rose-Crimson (<code>{brand.crimson}</code>) primary brand color and Obsidian Charcoal (<code>{brand.charcoal}</code>) neutral with accessible, composable React primitives.
 
 - **Consistent by default**: Every app consumes the same `@broadsage/tokens` CSS variables and `@broadsage/ui` components.
 - **Accessible & composable**: Built with semantic HTML, keyboard navigation, and Tailwind CSS v4.
@@ -40,10 +41,11 @@ Broadsage's design system exists to give every product and web experience a **un
   title="app/globals.css"
   language="css"
   code={`@import "tailwindcss";
-@import "@broadsage/tokens/theme.css";
-@import "@broadsage/tokens/colors.css";
+@import "@broadsage/tokens/tailwind.css";
 @source "../../../packages/ui/src";`}
 />
+
+Tokens are layered **palette → brand constants → semantic roles → Tailwind utilities**. Build UI with the semantic utilities (`bg-background`, `bg-card`, `text-muted-foreground`, `bg-primary`, `text-brand`, `border-border`). They switch automatically between light and dark, and you can scope any subtree with `class="dark"` or `class="light"`. Add `bg-signature` to `<body>` for the warm Broadsage canvas.
 
 ### 3. Use components
 

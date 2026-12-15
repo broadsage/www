@@ -8,6 +8,7 @@ import {
   HORIZ_MARK_BOTTOM,
   WORDMARK_440,
 } from './brand-geometry.mjs';
+import { brand } from '@broadsage/tokens/brand';
 
 export interface BroadsageEmblemProps {
   variant?:
@@ -33,7 +34,7 @@ interface FoldedBMarkProps {
 }
 
 /** Two-plane folded "b" monogram preventing evenodd self-intersection artifacts. */
-const FoldedBMark: React.FC<FoldedBMarkProps> = ({ fill = '#E11D48' }) => (
+const FoldedBMark: React.FC<FoldedBMarkProps> = ({ fill = brand.crimson }) => (
   <g fill={fill}>
     <path d={MARK_200_TOP} />
     <path d={MARK_200_BOTTOM} />
@@ -64,9 +65,9 @@ export const BroadsageEmblem: React.FC<BroadsageEmblemProps> = ({
         className={className}
         style={baseStyle}
       >
-        <circle cx="80" cy="80" r="78" fill="#151515" stroke="#E11D48" strokeWidth="4" />
+        <circle cx="80" cy="80" r="78" fill={brand.charcoal} stroke={brand.crimson} strokeWidth="4" />
         <g transform="translate(20, 20) scale(0.6)">
-          <FoldedBMark fill="#E11D48" />
+          <FoldedBMark fill={brand.crimson} />
         </g>
       </svg>
     );
@@ -83,9 +84,9 @@ export const BroadsageEmblem: React.FC<BroadsageEmblemProps> = ({
         className={className}
         style={baseStyle}
       >
-        <rect width="32" height="32" rx="7" fill="#151515" />
+        <rect width="32" height="32" rx="7" fill={brand.charcoal} />
         <g transform="translate(2, 2) scale(0.14)">
-          <FoldedBMark fill="#E11D48" />
+          <FoldedBMark fill={brand.crimson} />
         </g>
       </svg>
     );
@@ -104,8 +105,8 @@ export const BroadsageEmblem: React.FC<BroadsageEmblemProps> = ({
       >
         <defs>
           <linearGradient id="appTileBgReact" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1E1E22" />
-            <stop offset="100%" stopColor="#151515" />
+            <stop offset="0%" stopColor={brand.white} stopOpacity="0.05" />
+            <stop offset="100%" stopColor={brand.white} stopOpacity="0" />
           </linearGradient>
         </defs>
         <rect
@@ -114,12 +115,14 @@ export const BroadsageEmblem: React.FC<BroadsageEmblemProps> = ({
           width="896"
           height="896"
           rx="224"
-          fill="url(#appTileBgReact)"
-          stroke="rgba(255,255,255,0.1)"
+          fill={brand.charcoal}
+          stroke={brand.white}
+          strokeOpacity="0.1"
           strokeWidth="4"
         />
+        <rect x="64" y="64" width="896" height="896" rx="224" fill="url(#appTileBgReact)" />
         <g transform="translate(152, 152) scale(3.6)">
-          <FoldedBMark fill="#E11D48" />
+          <FoldedBMark fill={brand.crimson} />
         </g>
       </svg>
     );
@@ -137,21 +140,21 @@ export const BroadsageEmblem: React.FC<BroadsageEmblemProps> = ({
     const hAttr =
       cropped && typeof size === 'number' ? Math.round(size * (88 / 400)) : size || '100%';
 
-    let markFill = '#E11D48';
-    let wordFill: string | undefined = '#FFFFFF';
+    let markFill = brand.crimson;
+    let wordFill: string | undefined = brand.white;
     let wordClassName: string | undefined;
 
     if (variant === 'horizontal-auto') {
       wordFill = undefined;
-      wordClassName = 'fill-[#151515] dark:fill-white';
+      wordClassName = 'fill-ink';
     } else if (variant === 'horizontal-light') {
-      wordFill = '#151515';
+      wordFill = brand.charcoal;
     } else if (variant === 'horizontal-mono-black') {
-      markFill = '#151515';
-      wordFill = '#151515';
+      markFill = brand.charcoal;
+      wordFill = brand.charcoal;
     } else if (variant === 'horizontal-mono-white') {
-      markFill = '#FFFFFF';
-      wordFill = '#FFFFFF';
+      markFill = brand.white;
+      wordFill = brand.white;
     }
 
     return (
@@ -194,10 +197,10 @@ export const BroadsageEmblem: React.FC<BroadsageEmblemProps> = ({
 
   const markFill =
     variant === 'monochrome-black'
-      ? '#151515'
+      ? brand.charcoal
       : variant === 'monochrome-white'
-        ? '#FFFFFF'
-        : '#E11D48';
+        ? brand.white
+        : brand.crimson;
 
   return (
     <svg

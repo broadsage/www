@@ -8,11 +8,11 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'outline', 'ghost', 'link'],
+      options: ['default', 'secondary', 'destructive', 'outline', 'ghost', 'link'],
     },
     size: {
       control: 'select',
-      options: ['sm', 'md', 'lg', 'icon'],
+      options: ['default', 'sm', 'lg', 'icon'],
     },
   },
 };
@@ -21,11 +21,11 @@ export default meta;
 type Story = StoryObj<typeof Button>;
 
 export const Primary: Story = {
-  args: { variant: 'primary', children: 'Broadsage Primary' },
+  args: { variant: 'default', children: 'Broadsage Primary' },
 };
 
 export const Secondary: Story = {
-  args: { variant: 'secondary', children: 'Nocturne Secondary' },
+  args: { variant: 'secondary', children: 'Secondary' },
 };
 
 export const Outline: Story = {

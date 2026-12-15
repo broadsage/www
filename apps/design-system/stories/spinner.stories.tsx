@@ -5,11 +5,6 @@ const meta: Meta<typeof Spinner> = {
   title: 'Feedback/Spinner',
   component: Spinner,
   tags: ['autodocs'],
-  argTypes: {
-    size: { control: 'select', options: ['sm', 'md', 'lg'] },
-  },
 };
 export default meta;
-export const Default: StoryObj<typeof Spinner> = {
-  args: { size: 'md' },
-};
+export const Default: StoryObj<typeof Spinner> = {};

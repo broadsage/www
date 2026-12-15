@@ -73,9 +73,12 @@ const governanceLinks = [
   { href: '#about', label: 'Press & Mission' },
 ];
 
+const footerLinkClass = 'text-muted-foreground hover:text-foreground transition-colors';
+const inlineLinkClass = 'font-medium text-foreground hover:text-brand underline underline-offset-2 transition-colors';
+
 export default function Footer() {
   return (
-<footer className="mt-12 sm:mt-14 border-t border-zinc-800 bg-[#151515] pt-8 sm:pt-10 pb-6 px-4 sm:px-6 lg:px-8 text-xs text-zinc-400 transition-colors preserve-dark">
+<footer className="dark mt-12 sm:mt-14 border-t border-border bg-broadsage-charcoal pt-8 sm:pt-10 pb-6 px-4 sm:px-6 lg:px-8 text-xs text-muted-foreground transition-colors">
   <div className="max-w-7xl mx-auto space-y-6">
 
     {/* Main 3-Zone Enterprise Grid */}
@@ -86,21 +89,21 @@ export default function Footer() {
         <a
           href="#"
           onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); e.currentTarget.blur(); }}
-          className="inline-flex items-center group outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]/50 rounded-xl transition-all"
+          className="inline-flex items-center group outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-xl transition-all"
           aria-label="Broadsage Brand Portal - Return to Top"
         >
           <BroadsageEmblem variant="horizontal" cropped size={132} className="w-[132px] h-[29px] group-hover:scale-[1.02] transition-transform" />
         </a>
 
         <div className="space-y-1 max-w-lg">
-          <p className="text-xs text-zinc-400 leading-relaxed">
+          <p className="text-xs text-muted-foreground leading-relaxed">
             Broadsage is an enterprise open-source software company delivering a consistent, sovereign foundation for production applications, managed cloud platforms, and agentic engineering tools. Built on open-source transparency and hardened for enterprise scale, Broadsage offers cloud-native infrastructure, developer platforms, observability, and AI engineering solutions backed by commercial support.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] text-zinc-400">
-          <Mail className="w-3.5 h-3.5 text-[#E11D48] flex-shrink-0" />
-          <a href="mailto:brand@broadsage.com" className="font-mono text-zinc-200 hover:text-rose-400 hover:underline">
+        <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+          <Mail className="w-3.5 h-3.5 text-brand flex-shrink-0" />
+          <a href="mailto:brand@broadsage.com" className="font-mono text-foreground hover:text-brand hover:underline">
             brand@broadsage.com
           </a>
         </div>
@@ -115,7 +118,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label={link.title}
               title={link.title}
-              className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-[#E11D48]/60 flex items-center justify-center text-zinc-400 hover:text-rose-400 hover:bg-[#E11D48]/10 transition-all hover:scale-105 shadow-2xs outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]/40"
+              className="w-8 h-8 rounded-lg bg-secondary border border-border hover:border-primary/60 flex items-center justify-center text-muted-foreground hover:text-brand hover:bg-primary/10 transition-all hover:scale-105 shadow-2xs outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
               {link.type === 'globe' ? (
                 <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -135,13 +138,13 @@ export default function Footer() {
 
       {/* Middle Column: Brand System Links */}
       <div className="col-span-1 md:col-span-3 space-y-2.5">
-        <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-bold">
+        <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-bold">
           Brand System
         </p>
         <ul className="space-y-2 text-xs">
           {brandSystemLinks.map((item) => (
             <li key={item.href}>
-              <a href={item.href} className="text-zinc-300 hover:text-white transition-colors">
+              <a href={item.href} className={footerLinkClass}>
                 {item.label}
               </a>
             </li>
@@ -151,13 +154,13 @@ export default function Footer() {
 
       {/* Right Column: Governance & Downloads */}
       <div className="col-span-1 md:col-span-3 space-y-2.5">
-        <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 font-bold">
+        <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-bold">
           Governance &amp; Assets
         </p>
         <ul className="space-y-2 text-xs">
           {governanceLinks.map((item) => (
             <li key={item.href}>
-              <a href={item.href} className="text-zinc-300 hover:text-white transition-colors">
+              <a href={item.href} className={footerLinkClass}>
                 {item.label}
               </a>
             </li>
@@ -166,7 +169,7 @@ export default function Footer() {
             <a
               href={BRAND_ARCHIVE_HREF}
               download={BRAND_ARCHIVE_FILENAME}
-              className="inline-flex items-center gap-1.5 text-rose-400 hover:text-rose-300 font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 text-brand hover:text-foreground font-semibold transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Brand Kit ({BRAND_ARCHIVE_SIZE})</span>
@@ -178,14 +181,14 @@ export default function Footer() {
     </div>
 
     {/* Bottom Legal, Tech Stack & Utility Bar */}
-    <div className="pt-4 border-t border-zinc-800 flex flex-col lg:flex-row items-center justify-between gap-3 text-xs">
-      <p className="text-[11px] text-zinc-400 text-center lg:text-left max-w-2xl leading-relaxed">
-        Copyright &copy; {BRAND_EDITION_YEAR} Broadsage. All rights reserved. Broadsage OSS projects are licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer" className="font-medium text-zinc-200 hover:text-rose-400 underline underline-offset-2 transition-colors">Apache 2.0</a>, while the Broadsage name and Rose Crimson “b” mark are protected trademarks—commercial distributions and hosted services require a license (<a href="#governance" className="font-medium text-zinc-200 hover:text-rose-400 underline underline-offset-2 transition-colors">Trademark &amp; Forking Policy</a>).
+    <div className="pt-4 border-t border-border flex flex-col lg:flex-row items-center justify-between gap-3 text-xs">
+      <p className="text-[11px] text-muted-foreground text-center lg:text-left max-w-2xl leading-relaxed">
+        Copyright &copy; {BRAND_EDITION_YEAR} Broadsage. All rights reserved. Broadsage OSS projects are licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer" className={inlineLinkClass}>Apache 2.0</a>, while the Broadsage name and Rose Crimson “b” mark are protected trademarks—commercial distributions and hosted services require a license (<a href="#governance" className={inlineLinkClass}>Trademark &amp; Forking Policy</a>).
       </p>
 
       <div className="flex items-center flex-wrap justify-center gap-2.5">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-[10px] font-mono font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E11D48]"></span>
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary border border-border text-muted-foreground text-[10px] font-mono font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
           <span>{BRAND_STATUS_LABEL}</span>
         </div>
 
@@ -194,7 +197,7 @@ export default function Footer() {
           target="_blank"
           rel="noopener noreferrer"
           title="Astro — Next-Gen Island Architecture Web Framework"
-          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 text-zinc-400 hover:text-orange-400 hover:bg-orange-500/10 transition-all text-[11px] font-semibold group"
+          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-secondary border border-border hover:border-warning/50 text-muted-foreground hover:text-warning-foreground hover:bg-warning/10 transition-all text-[11px] font-semibold group"
         >
           <svg className="w-3.5 h-3.5 transition-transform group-hover:scale-110" viewBox="0 0 85 107" fill="none" aria-hidden="true">
             <path fill="currentColor" d="M27.6 91.1c-4.8-4.4-6.3-13.7-4.2-20.4 3.5 4.2 8.3 5.6 13.3 6.3 7.7 1.2 15.3.8 22.5-2.8l2.5-1.4c.7 2 .9 3.9.6 5.9-.6 4.9-3 8.7-6.9 11.5-1.5 1.2-3.2 2.2-4.8 3.3-4.9 3.3-6.2 7.2-4.4 12.9l.2.6a13 13 0 0 1-5.7-5 13.8 13.8 0 0 1-2.2-7.4c0-1.3 0-2.7-.2-4-.5-3.1-2-4.6-4.8-4.7a5.5 5.5 0 0 0-5.7 4.6l-.2.6Z" />
@@ -208,7 +211,7 @@ export default function Footer() {
           target="_blank"
           rel="noopener noreferrer"
           title="React — The Library for Web and Native User Interfaces"
-          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 hover:border-sky-400/50 text-zinc-400 hover:text-sky-400 hover:bg-sky-400/10 transition-all text-[11px] font-semibold group"
+          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-secondary border border-border hover:border-info/50 text-muted-foreground hover:text-info-foreground hover:bg-info/10 transition-all text-[11px] font-semibold group"
         >
           <svg className="w-3.5 h-3.5 transition-transform group-hover:scale-110" viewBox="-11.5 -10.23174 23 20.46348" fill="none" aria-hidden="true">
             <circle cx="0" cy="0" r="2.05" fill="currentColor" />
@@ -224,7 +227,7 @@ export default function Footer() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 hover:border-zinc-600 text-zinc-300 hover:text-white text-[11px] font-semibold transition-all"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-secondary border border-border hover:border-border-strong text-muted-foreground hover:text-foreground text-[11px] font-semibold transition-all"
           aria-label="Scroll smoothly back to top"
         >
           <ArrowUp className="w-3 h-3" />

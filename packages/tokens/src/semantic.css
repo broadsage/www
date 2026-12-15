@@ -1,0 +1,96 @@
+/*
+ * Semantic (role-based) tokens. Components must only consume these (or brand constants),
+ * never palette steps or literal colors.
+ *
+ * Every selector that switches palettes is listed so roles are recomputed at that
+ * element — this lets any subtree opt into a theme with a `.dark` / `.light` class
+ * (e.g. an always-dark header) without per-component overrides.
+ *
+ * Palette steps follow Radix semantics: 1–2 grounds, 3–5 component fills, 6–8 borders,
+ * 9–10 solid fills, 11–12 text.
+ *
+ * Contrast (WCAG 2.1) on the default background:
+ *   foreground 15:1 · muted-foreground 6.2:1 (L) / 8.2:1 (D)
+ *   subtle-foreground ≥4.6:1 · brand text 5.6:1 (L) / 8.1:1 (D)
+ *   primary-foreground on primary 4.7:1 · input border ≥3.4:1
+ */
+:root, .light, .light-theme, .dark, .dark-theme {
+  /* Signature warmth: how much crimson (red-2) is mixed into neutral grounds (0% = neutral). */
+  --warmth: 15%;
+
+  --background: color-mix(in oklab, var(--canvas), var(--red-2) var(--warmth));
+  --foreground: var(--gray-12);
+
+  --surface: color-mix(in oklab, var(--gray-2), var(--red-2) var(--warmth));
+  --surface-hover: var(--gray-3);
+
+  --card: var(--broadsage-white);
+  --card-foreground: var(--gray-12);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+
+  /* Fills: brand crimson in both themes so buttons always match the mark (4.7:1 with white). */
+  --primary: var(--broadsage-crimson);
+  --primary-hover: var(--broadsage-crimson-hover);
+  --primary-foreground: var(--broadsage-white);
+
+  /* Text-safe crimson for links, icons and accent copy; soft tint and border for accent chips. */
+  --brand: var(--red-11);
+  --brand-subtle: var(--red-3);
+  --brand-border: var(--red-7);
+
+  --secondary: var(--gray-3);
+  --secondary-hover: var(--gray-4);
+  --secondary-foreground: var(--gray-12);
+
+  --muted: var(--gray-3);
+  --muted-foreground: var(--gray-11);
+  /* gray-10 alone is ~4:1; nudging toward gray-11 keeps tertiary text AA (≥4.6:1) on every surface. */
+  --subtle-foreground: color-mix(in oklab, var(--gray-10), var(--gray-11) 40%);
+
+  --border: var(--gray-6);
+  --border-strong: var(--gray-7);
+  --input: var(--gray-9); /* ≥3:1 non-text contrast (WCAG 1.4.11) */
+  --ring: var(--red-9);
+
+  --destructive: var(--brand);
+  --success: var(--green-9);
+  --success-foreground: var(--green-11);
+  --warning: var(--amber-9);
+  --warning-foreground: var(--amber-11);
+  --info: var(--blue-9);
+  --info-foreground: var(--blue-11);
+
+  /* Wordmark / logo ink: charcoal on light, white on dark. */
+  --ink: var(--broadsage-charcoal);
+
+  --inverse: var(--broadsage-charcoal);
+  --inverse-foreground: var(--broadsage-white);
+
+  --overlay: rgb(0 0 0 / 0.6);
+
+  /* Signature motifs */
+  --glow: var(--red-a3);
+  --glow-soft: var(--red-a2);
+  --grid: var(--red-a2);
+  /* One 28px tile of the dot motif: a soft blush blob on light, a crisp hairline dot on dark. */
+  --grid-pattern: radial-gradient(ellipse 55% 40% at 88% 38%, var(--grid), transparent 65%);
+  /* Blush wash at the top and bottom of the canvas. */
+  --ground-tint: var(--red-a2);
+  --shadow-color: var(--gray-a4);
+}
+
+/* Dark grounds carry more crimson so they read as warm Obsidian; cards sit on step 2; shadows are black. */
+.dark, .dark-theme {
+  --warmth: 40%;
+  --card: var(--surface);
+  --glow: var(--red-a4);
+  --glow-soft: var(--red-a3);
+  --grid: var(--gray-a3);
+  --grid-pattern: radial-gradient(circle, var(--grid) 1.25px, transparent 1.5px);
+  --ground-tint: transparent;
+  --shadow-color: rgb(0 0 0 / 0.5);
+  --ink: var(--broadsage-white);
+  --inverse: var(--broadsage-white);
+  --inverse-foreground: var(--broadsage-charcoal);
+}

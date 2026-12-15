@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Avatar } from '@broadsage/ui/avatar';
+import { Avatar, AvatarFallback } from '@broadsage/ui/avatar';
 
 const meta: Meta<typeof Avatar> = {
   title: 'Iconography/Avatar',
@@ -8,5 +8,9 @@ const meta: Meta<typeof Avatar> = {
 };
 export default meta;
 export const Fallback: StoryObj<typeof Avatar> = {
-  args: { fallback: 'BS' },
+  render: () => (
+    <Avatar>
+      <AvatarFallback>BS</AvatarFallback>
+    </Avatar>
+  ),
 };

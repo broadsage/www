@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { InputOTP } from '@broadsage/ui/input-otp';
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@broadsage/ui/input-otp';
 
 const meta: Meta<typeof InputOTP> = {
   title: 'Forms/InputOTP',
@@ -8,5 +8,16 @@ const meta: Meta<typeof InputOTP> = {
 };
 export default meta;
 export const Default: StoryObj<typeof InputOTP> = {
-  args: { length: 6 },
+  render: () => (
+    <InputOTP maxLength={6}>
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
+  ),
 };

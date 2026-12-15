@@ -50,13 +50,10 @@ for (const file of logoFiles) {
   console.log(`✓ Logo rendered: ${pngName} (${targetWidth}px)`);
 }
 
-// 2. Copy Design Tokens
-const tokenFiles = ['colors.json', 'colors.css', 'tailwind.config.js'];
-for (const file of tokenFiles) {
-  const tokenPath = path.join(rootDir, 'tokens', file);
-  if (fs.existsSync(tokenPath)) {
-    fs.copyFileSync(tokenPath, path.join(dirs.tokens, file));
-  }
+// 2. Copy Design Tokens (CSS palette, semantic tokens, Tailwind theme, JSON)
+const tokensSrc = path.resolve(rootDir, '..', '..', 'packages', 'tokens', 'src');
+if (fs.existsSync(tokensSrc)) {
+  fs.cpSync(tokensSrc, dirs.tokens, { recursive: true });
 }
 console.log('✓ Design tokens copied');
 
@@ -102,7 +99,7 @@ https://brand.broadsage.com
 6. FOLDER CONTENTS
    /logos/vector-svg/   -> Infinite-resolution SVG vector marks
    /logos/high-dpi-png/ -> Transparent PNGs (2048px square & 3520x960 horizontal)
-   /tokens/             -> CSS variables, Tailwind config, and JSON tokens
+   /tokens/             -> CSS palette scales, semantic tokens, Tailwind theme, and JSON tokens
 
 7. TRADEMARK, FORKS & ATTRIBUTION
    - Broadsage and the Broadsage logo are trademarks of Broadsage.

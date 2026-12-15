@@ -1,80 +1,60 @@
 // Utilities & Hooks
 export { cn } from './lib/utils';
 export { useClipboard } from './use-clipboard';
+export { useIsMobile } from './hooks/use-mobile';
 
-// Brand & Layout
+// Broadsage Brand Components
 export { default as BroadsageEmblem, type BroadsageEmblemProps } from './broadsage-emblem';
 export { default as ThemeToggle } from './theme-toggle';
-export { default as SectionHeader } from './section-header';
-export { default as CopyLabel } from './copy-label';
-export { Separator, type SeparatorProps } from './separator';
-export { Collapsible, type CollapsibleProps } from './collapsible';
-export { Resizable, type ResizableProps } from './resizable';
-
-// Foundations
-export { Text, type TextProps } from './text';
-export { TextLink, type TextLinkProps } from './text-link';
-export { Code } from './code';
 export { CodeBlock, type CodeBlockProps } from './code-block';
 
-// Primitives & Forms
-export { Button, buttonVariants, type ButtonProps } from './button';
-export { Badge, badgeVariants, type BadgeProps } from './badge';
-export {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-  type CardProps,
-} from './card';
-export { Input, type InputProps } from './input';
-export { Textarea, type TextareaProps } from './textarea';
-export { Label, type LabelProps } from './label';
-export { Checkbox, type CheckboxProps } from './checkbox';
-export { Select, type SelectProps } from './select';
-export { RadioGroup, RadioGroupItem, type RadioGroupProps, type RadioGroupItemProps } from './radio-group';
-export { Switch, type SwitchProps } from './switch';
-export { Slider, type SliderProps } from './slider';
-export { Toggle, type ToggleProps } from './toggle';
-export { Calendar, type CalendarProps } from './calendar';
-export { InputOTP, type InputOTPProps } from './input-otp';
-export { Field, type FieldProps } from './field';
-export { DatePicker, type DatePickerProps } from './date-picker';
-export { Combobox, type ComboboxProps, type ComboboxOption } from './combobox';
-export { Spinner, type SpinnerProps } from './spinner';
-export { AppShell, type AppShellProps } from './app-shell';
-
-// Data Display & Feedback
-export { Avatar, type AvatarProps } from './avatar';
-export {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from './table';
-export { Skeleton } from './skeleton';
-export { Progress, type ProgressProps } from './progress';
-export { Carousel, type CarouselProps } from './carousel';
-export { Chart, type ChartProps, type ChartDatum } from './chart';
-export { StatCard, type StatCardProps } from './stat-card';
-export { EmptyState, type EmptyStateProps } from './empty-state';
-export { Alert, type AlertProps } from './alert';
-export { Toast, type ToastProps } from './toast';
-
-// Navigation & Overlays
-export { Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps, type TabsTriggerProps, type TabsContentProps } from './tabs';
-export { Accordion, AccordionItem, type AccordionItemProps } from './accordion';
-export { Breadcrumb, type BreadcrumbProps, type BreadcrumbItem } from './breadcrumb';
-export { Pagination, type PaginationProps } from './pagination';
-export { Command, type CommandProps, type CommandItem } from './command';
-export { Dialog, type DialogProps } from './dialog';
-export { AlertDialog, type AlertDialogProps } from './alert-dialog';
-export { Sheet, type SheetProps } from './sheet';
-export { Drawer, type DrawerProps } from './drawer';
-export { Popover, type PopoverProps } from './popover';
-export { DropdownMenu, DropdownMenuItem, type DropdownMenuProps } from './dropdown-menu';
-export { Tooltip, type TooltipProps } from './tooltip';
+// Official shadcn/ui Components
+export * from './components/ui/accordion';
+export * from './components/ui/alert';
+export * from './components/ui/alert-dialog';
+export * from './components/ui/aspect-ratio';
+export * from './components/ui/avatar';
+export * from './components/ui/badge';
+export * from './components/ui/breadcrumb';
+export * from './components/ui/button';
+export * from './components/ui/calendar';
+export * from './components/ui/card';
+export * from './components/ui/carousel';
+export * from './components/ui/chart';
+export * from './components/ui/checkbox';
+export * from './components/ui/collapsible';
+export * from './components/ui/combobox';
+export * from './components/ui/command';
+export * from './components/ui/context-menu';
+export * from './components/ui/dialog';
+export * from './components/ui/drawer';
+export * from './components/ui/dropdown-menu';
+export * from './components/ui/field';
+export * from './components/ui/form';
+export * from './components/ui/hover-card';
+export * from './components/ui/input';
+export * from './components/ui/input-otp';
+export * from './components/ui/label';
+export * from './components/ui/menubar';
+export * from './components/ui/navigation-menu';
+export * from './components/ui/pagination';
+export * from './components/ui/popover';
+export * from './components/ui/progress';
+export * from './components/ui/radio-group';
+export * from './components/ui/resizable';
+export * from './components/ui/scroll-area';
+export * from './components/ui/select';
+export * from './components/ui/separator';
+export * from './components/ui/sheet';
+export * from './components/ui/sidebar';
+export * from './components/ui/skeleton';
+export * from './components/ui/slider';
+export * from './components/ui/sonner';
+export * from './components/ui/spinner';
+export * from './components/ui/switch';
+export * from './components/ui/table';
+export * from './components/ui/tabs';
+export * from './components/ui/textarea';
+export * from './components/ui/toggle';
+export * from './components/ui/toggle-group';
+export * from './components/ui/tooltip';

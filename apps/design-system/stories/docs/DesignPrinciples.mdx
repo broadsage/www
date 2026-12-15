@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { brand } from '@broadsage/tokens/brand';
 
 <Meta title="Docs Overview/Design Principles" />
 
@@ -20,9 +21,10 @@ Interfaces should feel calm, scannable, and effortless—even in data-dense port
 ## 2. Unmistakably Broadsage
 Every surface should be recognizable as Broadsage without needing a logo on every card.
 
-- **Rose-Crimson (`#E11D48`)**: Primary CTAs, active tabs, focus rings, and key indicators.
-- **Obsidian Charcoal (`#151515`)**: Primary dark canvas and light-mode primary text.
-- **Alabaster & White (`#FAFAFA` / `#FFFFFF`)**: Clean light-mode canvases and elevated surfaces.
+- **Rose-Crimson (<code>{brand.crimson}</code>)**: Primary CTAs, active tabs, focus rings, and key indicators (`bg-primary`, `text-brand`, `ring-ring`).
+- **Obsidian Charcoal (<code>{brand.charcoal}</code>)**: Dark canvas and wordmark ink (`bg-background` in dark, `text-ink`).
+- **Warm signature canvas**: Light and dark grounds mix a touch of crimson into neutral gray (`--warmth`), with crimson horizon and ambient glows, a 28px dot motif (soft blush tiles on light, hairline dots on dark) and a blush wash (`bg-signature`).
+- **Tokens only**: Components use semantic utilities (`bg-card`, `text-muted-foreground`, `border-border`) — never hex values or Tailwind palette colors.
 
 ---
 
@@ -38,7 +40,7 @@ Developers and users both benefit when patterns behave the same way everywhere.
 Accessibility is a baseline requirement, not an optional polish step.
 
 - **Keyboard-first**: Every interactive control is reachable via `Tab` and clearly framed by our Rose-Crimson focus ring.
-- **Never color alone**: Always pair status colors (`#10B981`, `#F59E0B`, `#e0226e`) with icons and clear text labels.
+- **Never color alone**: Always pair status colors (`success`, `warning`, `destructive` tokens) with icons and clear text labels.
 - **Verified in Storybook**: Run the **Accessibility** tab (`@storybook/addon-a11y`) on every new component.
 
 ---

@@ -60,7 +60,8 @@ Place at the top of individual project README files to communicate repository ma
 
 2. **Navbar Header:**
    ```html
-   <header class="bg-[#151515] border-b border-[#27272A] py-3 px-6">
+   <!-- `dark` scopes the header to the dark token set in both site themes -->
+   <header class="dark bg-background border-b border-border py-3 px-6">
      <a href="/" class="inline-block">
        <img src="/logos/vector/broadsage_logo_horizontal.svg" alt="Broadsage" class="h-9 w-auto"/>
      </a>

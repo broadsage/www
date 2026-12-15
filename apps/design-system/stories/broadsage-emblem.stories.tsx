@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import BroadsageEmblem from '@broadsage/ui/broadsage-emblem';
+import { BroadsageEmblem } from '@broadsage/ui';
 
 const meta: Meta<typeof BroadsageEmblem> = {
   title: 'Iconography/BroadsageEmblem',
@@ -18,7 +18,7 @@ export default meta;
 type Story = StoryObj<typeof BroadsageEmblem>;
 
 export const Default: Story = {
-  args: { size: 48, variant: 'default' },
+  args: { size: 48, variant: 'mark' },
 };
 
 export const MonochromeWhite: Story = {

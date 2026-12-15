@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import ThemeToggle from '@broadsage/ui/theme-toggle';
+import { ThemeToggle } from '@broadsage/ui';
 
 const meta: Meta<typeof ThemeToggle> = {
   title: 'Controls/ThemeToggle',

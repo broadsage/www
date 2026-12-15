@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
-import { Copy, Check, Code2, Terminal, FileCode, Braces, ChevronDown, ChevronUp } from 'lucide-react';
+import React, { useState } from 'react';
+import { Copy, Check, Code2, Terminal, Braces, ChevronDown, ChevronUp } from 'lucide-react';
 import { useClipboard } from '@broadsage/ui/use-clipboard';
+import { brand } from '@broadsage/tokens/brand';
 
 interface ColorDefinition {
   name: string;
@@ -17,15 +18,15 @@ const masterColors: ColorDefinition[] = [
   {
     name: 'Rose Crimson',
     role: 'Primary Brand Mark',
-    hex: '#E11D48',
+    hex: brand.crimson,
     wcagBadge: '4.70:1 AA',
-    usage: 'Folded "b" mark & CTAs. 4.70:1 on #FFFFFF (AA); ~4.0:1 on #151515 (icons/UI only—use #FB7185 for dark body text).',
+    usage: `Folded "b" mark & CTAs. 4.70:1 on ${brand.white} (AA); ~4.0:1 on ${brand.charcoal} (icons/UI only—use ${brand.crimsonSoft} for dark body text).`,
     textLight: true,
   },
   {
     name: 'Obsidian Charcoal',
     role: 'Primary Dark Ground & Logo Ink',
-    hex: '#151515',
+    hex: brand.charcoal,
     wcagBadge: '18.14:1 AAA',
     usage: 'Core dark viewport surface, logo dark ink, OS app/avatar tiles, and light-mode primary text.',
     textLight: true,
@@ -33,88 +34,82 @@ const masterColors: ColorDefinition[] = [
   {
     name: 'Alabaster',
     role: 'Light Mode Canvas',
-    hex: '#FAFAFA',
+    hex: brand.alabaster,
     wcagBadge: '17.36:1 AAA',
-    usage: 'Primary light-mode page background, framing elevated #FFFFFF cards and modals.',
+    usage: `Primary light-mode page background, framing elevated ${brand.white} cards and modals.`,
     textLight: false,
   },
   {
     name: 'Pure White',
     role: 'Wordmark & Light Ground',
-    hex: '#FFFFFF',
+    hex: brand.white,
     wcagBadge: '18.14:1 AAA',
     usage: 'Dark-mode wordmark, headings, CTA typography, and crisp light-mode interfaces.',
     textLight: false,
   },
 ];
 
-type TokenTab = 'tailwind-v4' | 'tailwind-v3' | 'css' | 'json';
+type TokenTab = 'tailwind-v4' | 'css' | 'json';
 
 const TOKEN_TABS: { id: TokenTab; label: string; Icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'tailwind-v4', label: 'Tailwind v4', Icon: Terminal },
-  { id: 'tailwind-v3', label: 'Tailwind v3', Icon: FileCode },
   { id: 'css', label: 'CSS Variables', Icon: Code2 },
   { id: 'json', label: 'JSON', Icon: Braces },
 ];
+
+const toKebab = (key: string) => key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+const brandEntries = Object.entries(brand).map(([key, value]) => [toKebab(key), value] as const);
+
+const SNIPPETS: Record<TokenTab, string> = {
+  'tailwind-v4': `/* globals.css */
+@import "tailwindcss";
+@import "@broadsage/tokens/tailwind.css";
+
+<!-- Semantic utilities switch with .light / .dark automatically -->
+<body class="bg-background text-foreground">
+  <p class="text-muted-foreground">Secondary copy</p>
+  <a class="text-brand">Text-safe crimson link</a>
+  <button class="bg-primary text-primary-foreground hover:bg-primary-hover">Get started</button>
+  <div class="bg-card border border-border">Card</div>
+  <div class="bg-broadsage-charcoal">Fixed brand constant</div>
+</body>`,
+
+  css: `/* Brand constants (theme-independent) */
+:root {
+${brandEntries.map(([name, value]) => `  --broadsage-${name}: ${value};`).join('\n')}
+}
+
+/* Key semantic roles (theme-aware, from @broadsage/tokens) */
+.button {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.link {
+  color: var(--brand);
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+}`,
+
+  json: JSON.stringify(
+    {
+      broadsage: Object.fromEntries(brandEntries.map(([name, value]) => [name, { value, type: 'color' }])),
+    },
+    null,
+    2
+  ),
+};
+
+const SWATCH_CHIP_LIGHT_TEXT = 'bg-broadsage-charcoal/40 text-broadsage-white';
+const SWATCH_CHIP_DARK_TEXT = 'bg-broadsage-charcoal/10 text-broadsage-charcoal';
 
 export const ColorPaletteMatrix: React.FC = () => {
   const { copiedKey, copy: copyToClipboard } = useClipboard({ timeoutMs: 1800 });
   const [showTokens, setShowTokens] = useState(false);
   const [activeTokenTab, setActiveTokenTab] = useState<TokenTab>('tailwind-v4');
 
-  const snippets = useMemo(() => {
-    const tailwindV4 = `@theme {
-  --color-broadsage-crimson: #E11D48;
-  --color-broadsage-charcoal: #151515;
-  --color-broadsage-alabaster: #FAFAFA;
-  --color-broadsage-white: #FFFFFF;
-}`;
-
-    const tailwindV3 = `/** @type {import('tailwindcss').Config} */
-module.exports = {
-  theme: {
-    extend: {
-      colors: {
-        broadsage: {
-          crimson: '#E11D48',
-          charcoal: '#151515',
-          alabaster: '#FAFAFA',
-          white: '#FFFFFF',
-        },
-      },
-    },
-  },
-};`;
-
-    const cssVars = `:root {
-  --broadsage-crimson: #E11D48;
-  --broadsage-charcoal: #151515;
-  --broadsage-alabaster: #FAFAFA;
-  --broadsage-white: #FFFFFF;
-}`;
-
-    const jsonTokens = JSON.stringify(
-      {
-        broadsage: {
-          crimson: { value: '#E11D48', type: 'color' },
-          charcoal: { value: '#151515', type: 'color' },
-          alabaster: { value: '#FAFAFA', type: 'color' },
-          white: { value: '#FFFFFF', type: 'color' },
-        },
-      },
-      null,
-      2
-    );
-
-    return {
-      'tailwind-v4': tailwindV4,
-      'tailwind-v3': tailwindV3,
-      css: cssVars,
-      json: jsonTokens,
-    };
-  }, []);
-
-  const activeSnippet = snippets[activeTokenTab];
+  const activeSnippet = SNIPPETS[activeTokenTab];
 
   return (
     <div className="w-full space-y-4 sm:space-y-5">
@@ -122,13 +117,11 @@ module.exports = {
         {masterColors.map((color, idx) => (
           <div
             key={color.hex}
-            className="glass-panel overflow-hidden rounded-xl border dark:border-zinc-800 border-zinc-200 hover:border-zinc-600 dark:hover:border-zinc-700 transition-all duration-300 flex flex-col justify-between group shadow-md hover:shadow-lg"
+            className="panel overflow-hidden hover:border-border-strong transition-all duration-300 flex flex-col justify-between group"
           >
             <button
               onClick={() => copyToClipboard(color.hex, `${idx}-hex`)}
-              className={`h-24 p-3 flex flex-col justify-between relative shadow-inner text-left cursor-pointer group/swatch outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] ring-1 ring-inset ring-black/5 dark:ring-white/5 ${
-                color.textLight ? 'preserve-white' : ''
-              }`}
+              className="h-24 p-3 flex flex-col justify-between relative shadow-inner text-left cursor-pointer group/swatch outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ring-1 ring-inset ring-foreground/5"
               style={{ backgroundColor: color.hex }}
               title={`Click to copy HEX code ${color.hex}`}
               aria-label={`Copy ${color.name} HEX code ${color.hex}`}
@@ -136,14 +129,14 @@ module.exports = {
               <div className="flex items-center justify-between w-full">
                 <span
                   className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded backdrop-blur-md ${
-                    color.textLight ? 'bg-black/40 text-white' : 'bg-zinc-900/10 text-[#151515]'
+                    color.textLight ? SWATCH_CHIP_LIGHT_TEXT : SWATCH_CHIP_DARK_TEXT
                   }`}
                 >
                   {color.wcagBadge}
                 </span>
                 <span
                   className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded backdrop-blur-md opacity-0 group-hover/swatch:opacity-100 transition-opacity ${
-                    color.textLight ? 'bg-black/40 text-white' : 'bg-zinc-900/10 text-[#151515]'
+                    color.textLight ? SWATCH_CHIP_LIGHT_TEXT : SWATCH_CHIP_DARK_TEXT
                   }`}
                 >
                   {copiedKey === `${idx}-hex` ? 'Copied!' : 'Copy HEX'}
@@ -151,39 +144,39 @@ module.exports = {
               </div>
               <span
                 className={`text-[11px] font-extrabold uppercase tracking-wider ${
-                  color.textLight ? 'text-white' : 'text-[#151515]'
+                  color.textLight ? 'text-broadsage-white' : 'text-broadsage-charcoal'
                 }`}
               >
                 {color.role}
               </span>
             </button>
 
-            <div className="p-3 sm:p-3.5 space-y-2.5 dark:bg-[#18181B] bg-white border-t dark:border-zinc-800 border-zinc-200 flex-1 flex flex-col">
+            <div className="p-3 sm:p-3.5 space-y-2.5 bg-card border-t border-border flex-1 flex flex-col">
               <div className="space-y-1.5">
-                <h4 className="text-sm font-bold dark:text-white text-[#151515]">{color.name}</h4>
+                <h4 className="text-sm font-bold text-foreground">{color.name}</h4>
 
                 <button
                   onClick={() => copyToClipboard(color.hex, `${idx}-hex`)}
-                  className="w-full flex items-center justify-between p-1.5 rounded-md font-mono text-xs dark:bg-[#151515] bg-[#FAFAFA] dark:hover:bg-zinc-900 hover:bg-zinc-100 dark:text-zinc-200 text-[#151515] border dark:border-zinc-800 border-zinc-200 transition-colors group/row"
+                  className="w-full flex items-center justify-between p-1.5 rounded-md font-mono text-xs bg-surface hover:bg-surface-hover text-foreground border border-border transition-colors group/row"
                 >
-                  <span className="text-[10px] text-zinc-500 uppercase font-sans font-semibold">HEX</span>
+                  <span className="text-[10px] text-subtle-foreground uppercase font-sans font-semibold">HEX</span>
                   <span className="font-bold flex items-center gap-1.5">
                     {copiedKey === `${idx}-hex` ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-emerald-400">Copied!</span>
+                        <Check className="w-3.5 h-3.5 text-success-foreground" />
+                        <span className="text-success-foreground">Copied!</span>
                       </>
                     ) : (
                       <>
                         <span>{color.hex}</span>
-                        <Copy className="w-3 h-3 text-zinc-500 group-hover/row:text-[#151515] dark:group-hover/row:text-white" />
+                        <Copy className="w-3 h-3 text-subtle-foreground group-hover/row:text-foreground" />
                       </>
                     )}
                   </span>
                 </button>
               </div>
 
-              <p className="text-[11px] dark:text-zinc-400 text-zinc-600 pt-1.5 border-t dark:border-zinc-800 border-zinc-200 leading-relaxed">
+              <p className="text-[11px] text-muted-foreground pt-1.5 border-t border-border leading-relaxed">
                 {color.usage}
               </p>
             </div>
@@ -192,52 +185,52 @@ module.exports = {
       </div>
 
       {/* Copyable Code Tokens Studio */}
-      <div className="glass-panel rounded-xl border dark:border-zinc-800 border-zinc-200 overflow-hidden transition-all">
-        <div className="p-3.5 sm:p-4 dark:bg-[#18181B] bg-[#FAFAFA] border-b dark:border-zinc-800 border-zinc-200 flex flex-wrap items-center justify-between gap-3">
+      <div className="panel overflow-hidden transition-all">
+        <div className="p-3.5 sm:p-4 bg-surface border-b border-border flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg dark:bg-zinc-900 bg-zinc-100 border dark:border-zinc-800 border-zinc-300 flex items-center justify-center text-[#E11D48] dark:text-rose-400 shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-secondary border border-border-strong flex items-center justify-center text-brand shrink-0">
               <Code2 className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="text-sm font-bold dark:text-white text-[#151515]">
+                <h4 className="text-sm font-bold text-foreground">
                   Copyable HEX Tokens
                 </h4>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded dark:bg-zinc-900 bg-zinc-200/70 dark:text-zinc-300 text-zinc-700 border dark:border-zinc-800 border-zinc-300">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-secondary text-muted-foreground border border-border-strong">
                   4 Core Colors
                 </span>
               </div>
-              <p className="text-[11px] dark:text-zinc-400 text-zinc-600 mt-0.5">
-                Ready-to-use snippets for Tailwind v4 (@theme), Tailwind v3, CSS variables, and JSON
+              <p className="text-[11px] text-muted-foreground mt-0.5">
+                Ready-to-use snippets for Tailwind v4 (@broadsage/tokens), CSS variables, and JSON
               </p>
             </div>
           </div>
 
           <button
             onClick={() => setShowTokens(!showTokens)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg dark:bg-zinc-900 bg-white hover:bg-rose-50/70 dark:hover:bg-rose-500/10 dark:text-zinc-200 text-[#151515] hover:text-[#E11D48] dark:hover:text-rose-400 text-xs font-semibold border dark:border-zinc-800 border-zinc-300 hover:border-[#E11D48]/50 transition-colors shadow-xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card hover:bg-brand-subtle text-foreground hover:text-brand text-xs font-semibold border border-border-strong hover:border-primary/50 transition-colors shadow-xs"
           >
             <span>{showTokens ? 'Collapse Code Tokens' : 'Expand Code Tokens'}</span>
             {showTokens ? (
-              <ChevronUp className="w-3.5 h-3.5 text-zinc-400" />
+              <ChevronUp className="w-3.5 h-3.5 text-subtle-foreground" />
             ) : (
-              <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-subtle-foreground" />
             )}
           </button>
         </div>
 
         {showTokens && (
           <div className="transition-all duration-300">
-            <div className="px-3.5 py-2.5 dark:bg-[#151515] bg-zinc-100 border-b dark:border-zinc-800 border-zinc-200 flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex items-center gap-1 p-1 dark:bg-zinc-900 bg-white rounded-lg border dark:border-zinc-800 border-zinc-300 text-xs font-semibold overflow-x-auto shadow-xs">
+            <div className="px-3.5 py-2.5 bg-muted border-b border-border flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex items-center gap-1 p-1 bg-card rounded-lg border border-border-strong text-xs font-semibold overflow-x-auto shadow-xs">
                 {TOKEN_TABS.map(({ id, label, Icon }) => (
                   <button
                     key={id}
                     onClick={() => setActiveTokenTab(id)}
                     className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
                       activeTokenTab === id
-                        ? 'bg-[#E11D48] text-white font-bold shadow-sm preserve-white'
-                        : 'dark:text-zinc-400 text-zinc-600 dark:hover:text-white hover:text-[#151515]'
+                        ? 'bg-primary text-primary-foreground font-bold shadow-sm'
+                        : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -248,13 +241,13 @@ module.exports = {
 
               <button
                 onClick={() => copyToClipboard(activeSnippet, `tab-${activeTokenTab}`)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg dark:bg-rose-500/10 dark:hover:bg-rose-500/20 bg-rose-50 hover:bg-rose-100 dark:text-rose-300 text-[#BE123C] text-xs font-bold border dark:border-rose-500/25 border-rose-200 transition-colors shadow-sm"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-subtle hover:bg-primary/15 text-brand text-xs font-bold border border-brand-border transition-colors shadow-sm"
                 title="Copy snippet to clipboard"
               >
                 {copiedKey === `tab-${activeTokenTab}` ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-emerald-400">Copied Snippet!</span>
+                    <Check className="w-3.5 h-3.5 text-success-foreground" />
+                    <span className="text-success-foreground">Copied Snippet!</span>
                   </>
                 ) : (
                   <>
@@ -265,8 +258,8 @@ module.exports = {
               </button>
             </div>
 
-            <div className="p-3.5 sm:p-4 bg-[#151515] overflow-x-auto preserve-dark">
-              <pre className="font-mono text-xs text-zinc-300 leading-relaxed">
+            <div className="p-3.5 sm:p-4 bg-code-background overflow-x-auto">
+              <pre className="font-mono text-xs text-code-foreground leading-relaxed">
                 <code>{activeSnippet}</code>
               </pre>
             </div>
