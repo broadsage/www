@@ -2,6 +2,7 @@ import Header from '@/components/layout/Header';
 import Hero from '@/components/sections/Hero';
 import SectionHeader from '@/components/ui/SectionHeader';
 import AssetStudio from '@/components/sections/AssetStudio';
+import DesignApproach from '@/components/sections/DesignApproach';
 import ClearspaceGuide from '@/components/sections/ClearspaceGuide';
 import ColorPaletteMatrix from '@/components/sections/ColorPaletteMatrix';
 import TypographySpecimens from '@/components/sections/TypographySpecimens';
@@ -18,6 +19,7 @@ export default function BrandHomePage() {
         <Hero />
 
         <section id="emblems" className="space-y-8 sm:space-y-10 scroll-mt-24">
+          <DesignApproach />
           <SectionHeader
             number="01"
             title="Official Brand Marks & Vector Studio"
