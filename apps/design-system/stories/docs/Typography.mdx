@@ -4,14 +4,28 @@ import { Meta } from '@storybook/blocks';
 
 # Typography
 
-Broadsage pairs three Google Fonts across all web apps and portals:
+**DM Sans** is the primary font choice for all Broadsage materials.
 
-| Role | Font Family | Loader variable | Tailwind utility |
-| :--- | :--- | :--- | :--- |
-| **Display & Headings** | Plus Jakarta Sans | `--font-plus-jakarta` | `font-display` |
-| **Body & UI** | Inter | `--font-inter` | `font-sans` (default) |
-| **Code & Tokens** | JetBrains Mono | `--font-jetbrains-mono` | `font-mono` |
+<div className="sb-unstyled" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px', margin: '16px 0 32px 0', fontSize: '18px' }}>
+  <span style={{ color: '#E11D48', fontWeight: 700 }}>/</span>
+  <span style={{ fontWeight: 400 }}>DM Sans Regular</span>
+  <span style={{ color: '#E11D48', fontWeight: 700 }}>/</span>
+  <span style={{ fontWeight: 500 }}>DM Sans Medium</span>
+  <span style={{ color: '#E11D48', fontWeight: 700 }}>/</span>
+  <span style={{ fontWeight: 700 }}>DM Sans Bold</span>
+  <span style={{ color: '#E11D48', fontWeight: 700 }}>/</span>
+  <span style={{ fontWeight: 900 }}>DM Sans Black</span>
+  <span style={{ color: '#E11D48', fontWeight: 700 }}>/</span>
+</div>
 
-Load the fonts with `next/font` using the loader variables above; `@broadsage/tokens` maps them to `font-sans`, `font-display` and `font-mono` with system fallbacks when a font isn't loaded.
+**DM Mono** is the monospaced font of choice when crafting visuals, tokens, or graphics that involve depictions of code.
 
-Use the `<Text>` component from `@broadsage/ui/text` (`h1`, `h2`, `h3`, `body`, `muted`, `mono`) for consistent typographic hierarchy.
+<div className="sb-unstyled" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px', margin: '16px 0 32px 0', fontSize: '18px', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>
+  <span style={{ color: '#E11D48', fontWeight: 700 }}>/</span>
+  <span style={{ fontWeight: 300 }}>DM Mono Light</span>
+  <span style={{ color: '#E11D48', fontWeight: 700 }}>/</span>
+  <span style={{ fontWeight: 400 }}>DM Mono Regular</span>
+  <span style={{ color: '#E11D48', fontWeight: 700 }}>/</span>
+  <span style={{ fontWeight: 500 }}>DM Mono Medium</span>
+  <span style={{ color: '#E11D48', fontWeight: 700 }}>/</span>
+</div>

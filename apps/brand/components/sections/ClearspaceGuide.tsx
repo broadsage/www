@@ -19,7 +19,7 @@ export default function ClearspaceGuide() {
   <SectionHeader
     title="Clearspace & Minimum Dimensions"
     subtitle="Mathematical exclusion zone and minimum rendering thresholds"
-    badge="Precision Layout"
+    badge="01 | Clearspace"
   />
 
   <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">

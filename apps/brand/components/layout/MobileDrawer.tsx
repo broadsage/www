@@ -124,7 +124,7 @@ export const MobileDrawer: React.FC = () => {
         <div className="p-4 border-t border-border space-y-3 bg-surface">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono text-subtle-foreground">Appearance:</span>
-            <ThemeToggle compact={false} />
+            <ThemeToggle />
           </div>
 
           <a

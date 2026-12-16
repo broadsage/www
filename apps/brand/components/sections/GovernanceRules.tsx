@@ -1,6 +1,5 @@
 import React from 'react';
 import BroadsageEmblem from '@broadsage/ui/broadsage-emblem';
-import SectionHeader from '@/components/ui/SectionHeader';
 import { brand } from '@broadsage/tokens/brand';
 import { Check, X } from 'lucide-react';
 
@@ -51,11 +50,6 @@ const DontLabel = () => (
 export default function GovernanceRules() {
   return (
 <section id="governance" className="space-y-5 scroll-mt-24">
-  <SectionHeader
-    title="Brand Governance: Strict Do's & Don'ts"
-    subtitle="Preserve visual integrity across all digital, print, and community applications"
-    badge="Brand Governance"
-  />
 
   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
     {/* Pair 1: Proportions */}

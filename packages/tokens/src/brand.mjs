@@ -5,7 +5,6 @@ export const brand = Object.freeze({
   crimsonSoft: '#FB7185',
   charcoal: '#151515',
   white: '#FFFFFF',
-  alabaster: '#FAFAFA',
-  nocturne: '#19122F',
-  nocturneBorder: '#2A204C',
+  alabaster: '#F9F7F4',
+  stone: '#EEEDE9',
 });

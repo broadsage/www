@@ -4,8 +4,7 @@
   --broadsage-crimson-hover: #be123c; /* Pressed/hover state for crimson fills */
   --broadsage-crimson-soft: #fb7185; /* Soft Rose — crimson highlight on dark brand surfaces */
   --broadsage-charcoal: #151515; /* Obsidian Charcoal — dark ground and light-mode wordmark ink */
-  --broadsage-white: #ffffff; /* Pure White — dark-mode wordmark and light cards */
-  --broadsage-alabaster: #fafafa; /* Soft Alabaster — neutral light ground for print and assets */
-  --broadsage-nocturne: #19122f; /* Deep Nocturne — emblem tile and informational brand surface */
-  --broadsage-nocturne-border: #2a204c; /* Hairline border for Deep Nocturne surfaces */
+  --broadsage-white: #ffffff; /* Pure White — dark-mode wordmark and utility ink */
+  --broadsage-alabaster: #f9f7f4; /* Warm Alabaster — primary light-mode page canvas */
+  --broadsage-stone: #eeede9; /* Warm Stone — light-mode cards and secondary surfaces */
 }

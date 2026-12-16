@@ -6,8 +6,6 @@ import ClearspaceGuide from '@/components/sections/ClearspaceGuide';
 import ColorPaletteMatrix from '@/components/sections/ColorPaletteMatrix';
 import TypographySpecimens from '@/components/sections/TypographySpecimens';
 import GovernanceRules from '@/components/sections/GovernanceRules';
-import VoiceToneGuide from '@/components/sections/VoiceToneGuide';
-import Narrative from '@/components/sections/Narrative';
 import PressBoilerplate from '@/components/sections/PressBoilerplate';
 import Footer from '@/components/layout/Footer';
 
@@ -46,7 +44,7 @@ export default function BrandHomePage() {
             subtitle="Strict protection of our Folded 'b' mark, trademark & forking rules, and brand voice principles."
           />
           <GovernanceRules />
-          <VoiceToneGuide />
+
         </section>
 
         <section id="about" className="space-y-8 sm:space-y-10 scroll-mt-24">
@@ -55,7 +53,7 @@ export default function BrandHomePage() {
             title="Enterprise Mission & Press Kit"
             subtitle="Official company boilerplate, mission architecture, and one-click downloadable press assets."
           />
-          <Narrative />
+
           <PressBoilerplate />
         </section>
       </main>

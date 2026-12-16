@@ -40,11 +40,11 @@ const masterColors: ColorDefinition[] = [
     textLight: false,
   },
   {
-    name: 'Pure White',
-    role: 'Wordmark & Light Ground',
-    hex: brand.white,
-    wcagBadge: '18.14:1 AAA',
-    usage: 'Dark-mode wordmark, headings, CTA typography, and crisp light-mode interfaces.',
+    name: 'Warm Stone',
+    role: 'Light Mode Card Surface',
+    hex: brand.stone,
+    wcagBadge: '15.5:1 AAA',
+    usage: 'Light-mode cards, panels, and secondary surfaces.',
     textLight: false,
   },
 ];

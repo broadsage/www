@@ -6,6 +6,5 @@ export declare const brand: Readonly<{
   charcoal: string;
   white: string;
   alabaster: string;
-  nocturne: string;
-  nocturneBorder: string;
+  stone: string;
 }>;
