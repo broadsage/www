@@ -278,8 +278,8 @@ importers:
         specifier: 8.6.19
         version: 8.6.19(@types/react@19.2.18)(storybook@8.6.19(prettier@3.9.6)(supports-color@7.2.0))
       '@storybook/react':
-        specifier: 8.6.19
-        version: 8.6.19(@storybook/test@8.6.19(storybook@8.6.19(prettier@3.9.6)(supports-color@7.2.0)))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@8.6.19(prettier@3.9.6)(supports-color@7.2.0))(typescript@7.0.2)
+        specifier: 11.0.5
+        version: 11.0.5(@types/react-dom@19.2.5(@types/react@19.2.18))(@types/react@19.2.18)(react-docgen-typescript@2.4.0(typescript@7.0.2))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@8.6.19(prettier@3.9.6)(supports-color@7.2.0))(typescript@7.0.2)
       '@storybook/react-vite':
         specifier: 8.6.19
         version: 8.6.19(@storybook/test@8.6.19(storybook@8.6.19(prettier@3.9.6)(supports-color@7.2.0)))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(rollup@4.70.1)(storybook@8.6.19(prettier@3.9.6)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.0.2)(vite@5.4.21(@types/node@26.4.1)(lightningcss@1.33.0))
@@ -2553,6 +2553,27 @@ packages:
       vite: ^4.0.0 || ^5.0.0 || ^6.0.0
     peerDependenciesMeta:
       '@storybook/test':
+        optional: true
+
+  '@storybook/react@11.0.5':
+    resolution: {integrity: sha512-NgLdxWM1mtH8u+kZqsLiQYde4MQPdntd8lXywCTSMwuOJ6rOb144HInPNcLpMAQhsxj9HqHUxrqSojREOMISnw==}
+    peerDependencies:
+      '@types/react': ^18.0.0 || ^19.0.0
+      '@types/react-dom': ^18.0.0 || ^19.0.0
+      react: ^18.0.0 || ^19.0.0
+      react-docgen: ^8.0.2
+      react-docgen-typescript: ^2.2.2
+      react-dom: ^18.0.0 || ^19.0.0
+      storybook: ^11.0.5
+      typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+      react-docgen:
+        optional: true
+      react-docgen-typescript:
         optional: true
 
   '@storybook/react@8.6.19':
@@ -6208,6 +6229,17 @@ snapshots:
       - rollup
       - supports-color
       - typescript
+
+  '@storybook/react@11.0.5(@types/react-dom@19.2.5(@types/react@19.2.18))(@types/react@19.2.18)(react-docgen-typescript@2.4.0(typescript@7.0.2))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@8.6.19(prettier@3.9.6)(supports-color@7.2.0))(typescript@7.0.2)':
+    dependencies:
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+      storybook: 8.6.19(prettier@3.9.6)(supports-color@7.2.0)
+      typescript: 7.0.2
+    optionalDependencies:
+      '@types/react': 19.2.18
+      '@types/react-dom': 19.2.5(@types/react@19.2.18)
+      react-docgen-typescript: 2.4.0(typescript@7.0.2)
 
   '@storybook/react@8.6.19(@storybook/test@8.6.19(storybook@8.6.19(prettier@3.9.6)(supports-color@7.2.0)))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@8.6.19(prettier@3.9.6)(supports-color@7.2.0))(typescript@7.0.2)':
     dependencies:
