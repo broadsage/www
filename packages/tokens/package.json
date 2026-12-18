@@ -13,6 +13,7 @@
   },
   "scripts": {
     "generate": "node scripts/generate.mjs",
-    "lint": "node scripts/generate.mjs --check"
+    "lint": "node scripts/generate.mjs --check",
+    "check-types": "node scripts/generate.mjs --check"
   }
 }

@@ -1,6 +1,10 @@
+import { ExternalLink } from 'lucide-react';
+import { Button } from '@broadsage/ui/button';
+
 export default function AssetStudio() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {/* Row 1: Horizontal */}
       <div className="h-44 rounded-xl border border-border bg-[#FFFFFF] overflow-hidden flex items-center justify-center">
         <img
@@ -46,6 +50,20 @@ export default function AssetStudio() {
           className="w-full h-full object-contain"
         />
       </div>
+    </div>
+
+    <div>
+      <Button asChild>
+        <a
+          href="https://brandfetch.com/broadsage.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Download Brand Assets</span>
+          <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+      </Button>
+    </div>
     </div>
   );
 }

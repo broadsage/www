@@ -3,6 +3,10 @@
 @import "./theme.css";
 @import "./brand-theme.css";
 
+@theme inline {
+  --color-primary-hover: var(--broadsage-crimson-hover);
+}
+
 @custom-variant dark (&:where(.dark, .dark *, .dark-theme, .dark-theme *));
 
 @layer base {

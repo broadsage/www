@@ -69,7 +69,6 @@ const brandSystemLinks = [
 
 const governanceLinks = [
   { href: '#governance', label: "Do's & Don'ts" },
-  { href: '#voice', label: 'Voice & Tone' },
   { href: '#about', label: 'Press & Mission' },
 ];
 
@@ -193,17 +192,16 @@ export default function Footer() {
         </div>
 
         <a
-          href="https://astro.build"
+          href="https://nextjs.org"
           target="_blank"
           rel="noopener noreferrer"
-          title="Astro — Next-Gen Island Architecture Web Framework"
-          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-secondary border border-border hover:border-warning/50 text-muted-foreground hover:text-warning-foreground hover:bg-warning/10 transition-all text-[11px] font-semibold group"
+          title="Next.js — The React Framework for the Web"
+          className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-secondary border border-border hover:border-foreground/40 text-muted-foreground hover:text-foreground transition-all text-[11px] font-semibold group"
         >
-          <svg className="w-3.5 h-3.5 transition-transform group-hover:scale-110" viewBox="0 0 85 107" fill="none" aria-hidden="true">
-            <path fill="currentColor" d="M27.6 91.1c-4.8-4.4-6.3-13.7-4.2-20.4 3.5 4.2 8.3 5.6 13.3 6.3 7.7 1.2 15.3.8 22.5-2.8l2.5-1.4c.7 2 .9 3.9.6 5.9-.6 4.9-3 8.7-6.9 11.5-1.5 1.2-3.2 2.2-4.8 3.3-4.9 3.3-6.2 7.2-4.4 12.9l.2.6a13 13 0 0 1-5.7-5 13.8 13.8 0 0 1-2.2-7.4c0-1.3 0-2.7-.2-4-.5-3.1-2-4.6-4.8-4.7a5.5 5.5 0 0 0-5.7 4.6l-.2.6Z" />
-            <path fill="currentColor" d="M0 69.6s14.3-7 28.7-7l10.8-33.5c.4-1.6 1.6-2.7 3-2.7 1.2 0 2.4 1.1 2.8 2.7l10.9 33.5c17 0 28.6 7 28.6 7L60.5 3.2c-.7-2-2-3.2-3.5-3.2H27.8c-1.6 0-2.7 1.3-3.4 3.2L0 69.6Z" />
+          <svg className="w-3.5 h-3.5 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L2 20h20L12 2z" />
           </svg>
-          <span>Astro</span>
+          <span>Next.js</span>
         </a>
 
         <a

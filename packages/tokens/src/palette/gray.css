@@ -67,3 +67,72 @@
     }
   }
 }
+.dark, .dark-theme {
+  --gray-1: #151516;
+  --gray-2: #1c1c1d;
+  --gray-3: #242426;
+  --gray-4: #2a2a2d;
+  --gray-5: #313134;
+  --gray-6: #3a3a3e;
+  --gray-7: #48484c;
+  --gray-8: #606066;
+  --gray-9: #6e6e75;
+  --gray-10: #7b7b82;
+  --gray-11: #b3b3ba;
+  --gray-12: #eeeeef;
+
+  --gray-a1: #15159502;
+  --gray-a2: #dcdcf809;
+  --gray-a3: #dfdffa13;
+  --gray-a4: #dcdcf81b;
+  --gray-a5: #e7e7fe22;
+  --gray-a6: #e7e7fe2d;
+  --gray-a7: #eeeeff3c;
+  --gray-a8: #ececfd59;
+  --gray-a9: #eeeeff69;
+  --gray-a10: #f0f0ff77;
+  --gray-a11: #f5f5ffb4;
+  --gray-a12: #fefeffee;
+
+  --gray-contrast: #FFFFFF;
+  --gray-surface: rgba(0, 0, 0, 0.05);
+  --gray-indicator: #6e6e75;
+  --gray-track: #6e6e75;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    .dark, .dark-theme {
+      --gray-1: oklch(19.6% 0.0027 286.1);
+      --gray-2: oklch(22.6% 0.0026 286.1);
+      --gray-3: oklch(26.1% 0.0035 286.1);
+      --gray-4: oklch(28.7% 0.0048 286.1);
+      --gray-5: oklch(31.5% 0.0056 286.1);
+      --gray-6: oklch(35.1% 0.0063 286.1);
+      --gray-7: oklch(40.2% 0.0076 286.1);
+      --gray-8: oklch(49.2% 0.01 286.1);
+      --gray-9: oklch(54% 0.0106 286.1);
+      --gray-10: oklch(58.6% 0.0104 286.1);
+      --gray-11: oklch(77% 0.0088 286.1);
+      --gray-12: oklch(94.9% 0.0016 286.1);
+
+      --gray-a1: color(display-p3 0.0863 0.0863 0.8706 / 0.005);
+      --gray-a2: color(display-p3 0.8667 0.8667 0.9804 / 0.035);
+      --gray-a3: color(display-p3 0.8902 0.8902 0.9961 / 0.073);
+      --gray-a4: color(display-p3 0.8824 0.8824 1 / 0.103);
+      --gray-a5: color(display-p3 0.9098 0.9098 1 / 0.133);
+      --gray-a6: color(display-p3 0.9098 0.9098 0.9961 / 0.176);
+      --gray-a7: color(display-p3 0.9333 0.9333 1 / 0.236);
+      --gray-a8: color(display-p3 0.9451 0.9451 1 / 0.342);
+      --gray-a9: color(display-p3 0.9451 0.9451 1 / 0.406);
+      --gray-a10: color(display-p3 0.949 0.949 1 / 0.462);
+      --gray-a11: color(display-p3 0.9686 0.9686 1 / 0.701);
+      --gray-a12: color(display-p3 0.9961 0.9961 1 / 0.932);
+
+      --gray-contrast: #FFFFFF;
+      --gray-surface: color(display-p3 0 0 0 / 5%);
+      --gray-indicator: oklch(54% 0.0106 286.1);
+      --gray-track: oklch(54% 0.0106 286.1);
+    }
+  }
+}

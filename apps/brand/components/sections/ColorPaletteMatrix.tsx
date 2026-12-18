@@ -151,34 +151,28 @@ export const ColorPaletteMatrix: React.FC = () => {
               </span>
             </button>
 
-            <div className="p-3 sm:p-3.5 space-y-2.5 bg-card border-t border-border flex-1 flex flex-col">
-              <div className="space-y-1.5">
+            <div className="p-3.5 sm:p-4 bg-card border-t border-border flex items-center justify-between gap-2">
+              <div>
                 <h4 className="text-sm font-bold text-foreground">{color.name}</h4>
-
-                <button
-                  onClick={() => copyToClipboard(color.hex, `${idx}-hex`)}
-                  className="w-full flex items-center justify-between p-1.5 rounded-md font-mono text-xs bg-surface hover:bg-surface-hover text-foreground border border-border transition-colors group/row"
-                >
-                  <span className="text-[10px] text-subtle-foreground uppercase font-sans font-semibold">HEX</span>
-                  <span className="font-bold flex items-center gap-1.5">
-                    {copiedKey === `${idx}-hex` ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-success-foreground" />
-                        <span className="text-success-foreground">Copied!</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>{color.hex}</span>
-                        <Copy className="w-3 h-3 text-subtle-foreground group-hover/row:text-foreground" />
-                      </>
-                    )}
-                  </span>
-                </button>
+                <p className="text-[11px] text-muted-foreground">{color.role}</p>
               </div>
-
-              <p className="text-[11px] text-muted-foreground pt-1.5 border-t border-border leading-relaxed">
-                {color.usage}
-              </p>
+              <button
+                type="button"
+                onClick={() => copyToClipboard(color.hex, `${idx}-hex`)}
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-foreground hover:text-[#E11D48] transition-colors cursor-pointer"
+              >
+                {copiedKey === `${idx}-hex` ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-success-foreground" />
+                    <span className="text-success-foreground">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{color.hex}</span>
+                    <Copy className="w-3 h-3 opacity-60" />
+                  </>
+                )}
+              </button>
             </div>
           </div>
         ))}
