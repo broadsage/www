@@ -5,6 +5,14 @@ const meta: Meta<typeof Button> = {
   title: 'Primitives/Button',
   component: Button,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Triggers an action or navigation event. Use `default` for primary CTAs, `secondary`/`outline` for supporting actions, `destructive` for irreversible actions, and `ghost` for icon/toolbar buttons.',
+      },
+    },
+  },
   argTypes: {
     variant: {
       control: 'select',

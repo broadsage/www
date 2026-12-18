@@ -2,6 +2,13 @@
 @import "@broadsage/tokens/tailwind.css";
 @source "../../../packages/ui/src";
 
+/* Keep Storybook canvas clean and flat (no dot-grid or aurora glow behind components). */
+body {
+  background-color: var(--background);
+  background-image: none;
+  color: var(--foreground);
+}
+
 /* Docs-mode story frames follow the active theme instead of Storybook's fixed white. */
 .docs-story {
   background-color: var(--background) !important;

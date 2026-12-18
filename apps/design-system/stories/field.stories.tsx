@@ -6,6 +6,14 @@ const meta: Meta<typeof Field> = {
   title: 'Forms/Field',
   component: Field,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Wraps form controls (`Input`, `Textarea`, `Select`, `Combobox`) with consistent `FieldLabel`, `FieldDescription`, and `FieldError` spacing.',
+      },
+    },
+  },
 };
 export default meta;
 export const Default: StoryObj<typeof Field> = {

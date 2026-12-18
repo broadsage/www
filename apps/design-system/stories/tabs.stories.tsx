@@ -5,6 +5,14 @@ const meta: Meta<typeof Tabs> = {
   title: 'Navigation/Tabs',
   component: Tabs,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Layered content sections that let users switch views without leaving the page. Supports ArrowLeft/ArrowRight keyboard navigation.',
+      },
+    },
+  },
 };
 
 export default meta;

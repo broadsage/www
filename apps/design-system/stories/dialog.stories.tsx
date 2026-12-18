@@ -14,6 +14,14 @@ const meta: Meta<typeof Dialog> = {
   title: 'Overlays/Dialog',
   component: Dialog,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Modal window overlaid on the primary page for focused tasks or forms. Use `AlertDialog` for destructive confirmations and `Sheet` for side-panel drawers.',
+      },
+    },
+  },
 };
 export default meta;
 export const Default: StoryObj<typeof Dialog> = {

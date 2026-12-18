@@ -13,6 +13,14 @@ const meta: Meta<typeof Table> = {
   title: 'Data Display/Table',
   component: Table,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Responsive data table for portals, dashboards, and structured lists. Pair with `Pagination` for large datasets and `Empty` when zero rows match.',
+      },
+    },
+  },
 };
 export default meta;
 export const Default: StoryObj<typeof Table> = {

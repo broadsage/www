@@ -53,7 +53,7 @@ if (typeof document !== 'undefined') {
     #storybook-explorer-tree a:hover,
     #storybook-explorer-tree button:hover,
     #storybook-explorer-tree [data-nodetype]:hover {
-      background: ${tint(brand.charcoal, 0.06)} !important;
+      background: rgba(59, 130, 246, 0.14) !important;
     }
     #storybook-explorer-tree [data-nodetype="component"][aria-expanded="true"],
     #storybook-explorer-tree [data-nodetype="component"][aria-expanded="true"]:hover {
