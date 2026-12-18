@@ -13,9 +13,9 @@
   "dependencies": {
     "@broadsage/tokens": "workspace:*",
     "@broadsage/ui": "workspace:*",
-    "lucide-react": "^1.0.1",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "lucide-react": "^1.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
@@ -25,9 +25,9 @@
     "@storybook/react": "8.6.19",
     "@storybook/react-vite": "8.6.19",
     "@tailwindcss/postcss": "^4.2.2",
-    "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.5",
-    "eslint": "10.9.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
     "storybook": "8.6.19",
     "tailwindcss": "^4.2.2",
     "typescript": "7.0.2",
