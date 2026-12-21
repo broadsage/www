@@ -16,21 +16,21 @@
   "dependencies": {
     "@broadsage/tokens": "workspace:*",
     "@broadsage/ui": "workspace:*",
-    "lucide-react": "^1.0.1",
-    "next": "16.3.8",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "lucide-react": "^1.94.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@tailwindcss/postcss": "^4.2.2",
-    "@types/node": "26.4.1",
-    "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.5",
-    "eslint": "10.9.1",
-    "sharp": "^0.34.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.2.2",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }
