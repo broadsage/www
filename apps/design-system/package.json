@@ -20,7 +20,7 @@
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@storybook/addon-a11y": "8.6.19",
+    "@storybook/addon-a11y": "11.0.5",
     "@storybook/addon-essentials": "8.6.19",
     "@storybook/react": "8.6.19",
     "@storybook/react-vite": "8.6.19",
